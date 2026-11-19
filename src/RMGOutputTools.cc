@@ -555,4 +555,14 @@ bool RMGOutputTools::is_within_surface_safety(
   return false;
 }
 
+uint32_t RMGOutputTools::HashStringFnv1a(std::string_view str) {
+  uint32_t hash = 0x811c9dc5;
+  for (char& b : str) {
+    hash ^= (uint32_t)b;
+    hash *= 0x01000193;
+  }
+  // xor-fold down to 16 bit.
+  return (hash >> 16) ^ (hash & (uint32_t)0xffff);
+}
+
 // vim: tabstop=2 shiftwidth=2 expandtab

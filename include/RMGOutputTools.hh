@@ -17,6 +17,7 @@
 #define _RMG_OUTPUT_TOOLS_HH_
 
 #include <map>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
@@ -199,6 +200,13 @@ namespace RMGOutputTools {
       ClusterPars cluster_pars,
       bool has_distance_to_surface
   );
+
+  /** @brief The following lines are a FNV-1a hash function (based on the CC0 licensed algorithm)
+   *
+   * @details see https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function
+   * and http://www.isthe.com/chongo/tech/comp/fnv/index.html for details.
+   */
+  uint32_t HashStringFnv1a(std::string_view str);
 } // namespace RMGOutputTools
 
 #endif
