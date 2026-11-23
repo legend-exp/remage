@@ -82,6 +82,10 @@ single core at the moment.
 
 :::
 
+Without `--merge-output-files`, post-processing of the output files (hit
+reshaping and building the time-coincidence map) runs in parallel, capped to the
+number of requested processes or threads.
+
 ### Geant4 multithreading
 
 This mode is enabled by passing `--threads INTEGER` to the command line.
@@ -199,3 +203,8 @@ exit_code, info = remage_run(
 
 The returned `info` object contains metadata from the C++ executable, including
 logging output and locations of temporary files.
+
+When called from Python, the output files of a multithreaded or multi-process
+run are post-processed in parallel (see {ref}`manual-parallel`) when possible.
+Otherwise, for example for any script on macOS, the files are post-processed one
+after the other, which is slower.
