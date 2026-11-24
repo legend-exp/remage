@@ -206,7 +206,7 @@ namespace RMGOutputTools {
    * @details see https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function
    * and http://www.isthe.com/chongo/tech/comp/fnv/index.html for details.
    */
-  uint32_t HashStringFnv1a(std::string_view str);
+  uint32_t HashStringFnv1a(std::string_view str, bool fold);
 } // namespace RMGOutputTools
 
 #endif
