@@ -154,6 +154,7 @@ Commands for controlling physics processes
 * `PrintCalculatedCutsTable` – Print the calculated production cuts (in energy units) for each material.
 * `OpticalPhysics` – Add optical processes to the physics list
 * `OpticalPhysicsMaxOneWLSPhoton` – Use a custom wavelegth shifting process that produces at maximum one secondary photon.
+* `OpticalPhysicsFastFiber` – Use the fast transport model for WLS fibers, for materials with the material property RMG_FASTFIB_ATTENUATION.
 * `LowEnergyEMPhysics` – Add low energy electromagnetic processes to the physics list
 * `HadronicPhysics` – Add hadronic processes to the physics list
 * `EnableNeutronThermalScattering` – Use thermal scattering cross sections for neutrons
@@ -216,6 +217,20 @@ This is disabled by default
 ### `/RMG/Processes/OpticalPhysicsMaxOneWLSPhoton`
 
 Use a custom wavelegth shifting process that produces at maximum one secondary photon.
+
+This is enabled by default
+
+* **Parameter** – `boolean`
+  * **Parameter type** – `b`
+  * **Omittable** – `True`
+  * **Default value** – `true`
+* **Allowed states** – `PreInit`
+
+### `/RMG/Processes/OpticalPhysicsFastFiber`
+
+Use the fast transport model for WLS fibers, for materials with the material property RMG_FASTFIB_ATTENUATION.
+
+Shifted photons are directly moved to the fiber end or killed, according to the attenuation table.
 
 This is enabled by default
 

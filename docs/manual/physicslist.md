@@ -97,6 +97,71 @@ We perceive this to be not the case in reality, but that the number of emitted
 photons should rather be distributed along Bernoulli(WLSE). The custom WLS
 process ensures this assumption holds true.
 
+### Fast transport in wavelength-shifting fibers
+
+Tracking the photons shifted in the core of a WLS fiber to the fiber ends is
+expensive: trapped photons undergo many reflections along the fiber. As the
+emission after the (last) wavelength shift in the fiber core is isotropic, the
+transport along the fiber can be replaced by a single transport efficiency that
+depends on the distance to the fiber end.
+
+This fast transport is enabled for all materials that have the vector material
+property `RMG_FASTFIB_ATTENUATION`. It can be disabled globally with
+<project:../rmg-commands.md#rmgprocessesopticalphysicsfastfiber>, e.g. to
+compare with the full simulation using the same geometry.
+
+For each photon emitted by a WLS interaction in such a material:
+
+1. The fiber end the photon travels towards is selected from the sign of the
+   local z component of its (isotropic) emission direction. The fiber axis is
+   the local z axis of the volume's solid, which has to be a `G4Box` or a
+   `G4Tubs`. Both end faces at $z = \pm h_z$ are possible exits.
+2. With the probability $\varepsilon(d)$, linearly interpolated from
+   `RMG_FASTFIB_ATTENUATION` at the distance $d$ along the axis to that end
+   face, the photon is kept. Otherwise it is discarded.
+3. A kept photon is moved to just inside the end face, keeping its transverse
+   position. It is directed along the fiber axis, and its time is delayed by $d
+   / v$. Then it is tracked normally, e.g. into the coupled SiPM.
+
+Material properties of the fiber core material:
+
+- `RMG_FASTFIB_ATTENUATION` (vector): The "energy" axis holds the distance $d$
+  to the fiber end, the value is the probability that a photon emitted into the
+  hemisphere towards this end reaches the end face. This includes both the
+  trapping fraction and the attenuation along the fiber. The values are clamped
+  outside of the given distance range. With pyg4ometry, the property can be set
+  with `mat.addVecProperty("RMG_FASTFIB_ATTENUATION", d, eff, eunit="mm")`.
+- `RMG_FASTFIB_VELOCITY` (constant, optional): The effective propagation
+  velocity along the fiber axis. Defaults to $c / n(E)$ of the core material
+  (`RINDEX`), i.e. the velocity of a photon travelling exactly along the axis.
+  Trapped photons take longer paths, so a smaller effective velocity is usually
+  more appropriate.
+- `RMG_FASTFIB_CONEANGLE` (constant, optional): If set, the direction of the
+  photons placed at the end face is sampled uniformly in solid angle within a
+  cone of this half-angle around the fiber axis, instead of exactly along the
+  axis.
+
+The efficiency table can be derived from measurements or from a full simulation
+of a single fiber (see the optics validation test `test_fastfiber.py`).
+
+:::{warning}
+
+This is a simplified model, which has the following limitations:
+
+- Only straight fibers are supported. The fiber length is given by the solid of
+  the volume in which the wavelength shift happens.
+- Photons that are not trapped in the fiber are discarded. Light escaping the
+  fiber, which could be detected elsewhere (e.g. in neighboring fibers), is not
+  simulated.
+- The dependence on the emission position in the fiber cross-section and on the
+  wavelength of the shifted photon is neglected. The spread of the arrival time
+  from different paths along the fiber is not simulated.
+- Both fiber ends are treated the same way; a mirrored end can only be
+  approximated by including the reflected light in the efficiency of the other
+  end.
+
+:::
+
 ## Hadronic physics
 
 Hadronic physics can be completely disabled or configured via predefined physics
