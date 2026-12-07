@@ -31,6 +31,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    if: github.repository == 'legend-exp/remage'
     steps:
       - name: Open issues for Geant4 releases missing in the base images
         env:
