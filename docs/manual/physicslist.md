@@ -142,7 +142,8 @@ Material properties of the fiber core material:
   axis.
 
 The efficiency table can be derived from measurements or from a full simulation
-of a single fiber (see the optics validation test `test_fastfiber.py`).
+of a single fiber with the `remage-fastfiber` tool (see
+{ref}`manual-fastfiber`).
 
 :::{warning}
 

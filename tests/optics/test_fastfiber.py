@@ -216,7 +216,7 @@ def test_fastfiber():
         for z in z_valid
     }
 
-    fig, (ax, ax_t) = plt.subplots(2, 1, figsize=(6, 8))
+    fig, (ax, ax_t) = plt.subplots(2, 1, figsize=(6, 8), layout="constrained")
     ax.plot(dist_pts, eff_pts, "o", c="C0", label="derived (full sim.)")
     ax.errorbar(dist_pts, eff_pts, eff_err_pts, fmt="none", c="C0")
     ax.plot(dist, eff, "-", c="C0", label="table (double-exp. fit)")
@@ -273,5 +273,4 @@ def test_fastfiber():
         f"runtime full: {t_full:.0f} s, fast: {t_fast:.0f} s, v={velocity:.1f} mm/ns"
     )
     print(f"runtime full: {t_full:.1f} s, fast: {t_fast:.1f} s")
-    fig.tight_layout()
     fig.savefig("fastfiber.output.pdf")
