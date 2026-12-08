@@ -143,6 +143,7 @@ bool RMGOpticalDetector::ProcessHits(G4Step* step, G4TouchableHistory* /*history
   hit->detector_uid = det_uid;
   hit->photon_wavelength = CLHEP::c_light * CLHEP::h_Planck / step->GetTotalEnergyDeposit();
   hit->global_time = step->GetPostStepPoint()->GetGlobalTime();
+  hit->global_position = step->GetPostStepPoint()->GetPosition();
 
   // register the hit in the hit collection for the event
   fHitsCollection->insert(hit);
