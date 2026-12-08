@@ -68,6 +68,11 @@ void RMGOpticalOutputScheme::AssignOutputNames(G4AnalysisManager* ana_man) {
     if (!fNtuplePerDetector) { ana_man->CreateNtupleIColumn(id, "det_uid"); }
     CreateNtupleFOrDColumn(ana_man, id, "wavelength_in_nm", fStoreSinglePrecisionEnergy);
     ana_man->CreateNtupleDColumn(id, "time_in_ns");
+    if (fStorePosition) {
+      CreateNtupleFOrDColumn(ana_man, id, "xloc_in_m", fStoreSinglePrecisionPosition);
+      CreateNtupleFOrDColumn(ana_man, id, "yloc_in_m", fStoreSinglePrecisionPosition);
+      CreateNtupleFOrDColumn(ana_man, id, "zloc_in_m", fStoreSinglePrecisionPosition);
+    }
 
     ana_man->FinishNtuple(id);
   }
@@ -123,6 +128,12 @@ void RMGOpticalOutputScheme::StoreEvent(const G4Event* event) {
           fStoreSinglePrecisionEnergy
       );
       ana_man->FillNtupleDColumn(ntupleid, col_id++, hit->global_time / u::ns);
+      if (fStorePosition) {
+        const auto& pos = hit->global_position;
+        for (double v : {pos.x(), pos.y(), pos.z()}) {
+          FillNtupleFOrDColumn(ana_man, ntupleid, col_id++, v / u::m, fStoreSinglePrecisionPosition);
+        }
+      }
 
       // NOTE: must be called here for hit-oriented output
       ana_man->AddNtupleRow(ntupleid);
@@ -143,6 +154,23 @@ void RMGOpticalOutputScheme::DefineCommands() {
       .SetGuidance(
           std::string("This is ") + (fStoreSinglePrecisionEnergy ? "enabled" : "disabled") + " by default"
       )
+      .SetParameterName("boolean", true)
+      .SetDefaultValue("true")
+      .SetStates(G4State_Idle);
+
+  fMessenger->DeclareProperty("StoreSinglePrecisionPosition", fStoreSinglePrecisionPosition)
+      .SetGuidance("Use float32 (instead of float64) for position output.")
+      .SetGuidance(
+          std::string("This is ") + (fStoreSinglePrecisionPosition ? "enabled" : "disabled") +
+          " by default"
+      )
+      .SetParameterName("boolean", true)
+      .SetDefaultValue("true")
+      .SetStates(G4State_Idle);
+
+  fMessenger->DeclareProperty("StorePosition", fStorePosition)
+      .SetGuidance("Store the global position of the detected photon (xloc, yloc, zloc).")
+      .SetGuidance(std::string("This is ") + (fStorePosition ? "enabled" : "disabled") + " by default")
       .SetParameterName("boolean", true)
       .SetDefaultValue("true")
       .SetStates(G4State_Idle);

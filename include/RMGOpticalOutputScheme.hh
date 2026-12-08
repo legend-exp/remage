@@ -48,6 +48,8 @@ class RMGOpticalOutputScheme : public RMGVOutputScheme {
     void DefineCommands();
 
     bool fStoreSinglePrecisionEnergy = true;
+    bool fStorePosition = false;
+    bool fStoreSinglePrecisionPosition = false;
 };
 
 #endif

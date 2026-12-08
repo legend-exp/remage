@@ -1988,12 +1988,38 @@ Commands for controlling output from hits in optical detectors.
 **Commands:**
 
 * `StoreSinglePrecisionEnergy` – Use float32 (instead of float64) for wavelength output.
+* `StoreSinglePrecisionPosition` – Use float32 (instead of float64) for position output.
+* `StorePosition` – Store the global position of the detected photon (xloc, yloc, zloc).
 
 ### `/RMG/Output/Optical/StoreSinglePrecisionEnergy`
 
 Use float32 (instead of float64) for wavelength output.
 
 This is enabled by default
+
+* **Parameter** – `boolean`
+  * **Parameter type** – `b`
+  * **Omittable** – `True`
+  * **Default value** – `true`
+* **Allowed states** – `Idle`
+
+### `/RMG/Output/Optical/StoreSinglePrecisionPosition`
+
+Use float32 (instead of float64) for position output.
+
+This is disabled by default
+
+* **Parameter** – `boolean`
+  * **Parameter type** – `b`
+  * **Omittable** – `True`
+  * **Default value** – `true`
+* **Allowed states** – `Idle`
+
+### `/RMG/Output/Optical/StorePosition`
+
+Store the global position of the detected photon (xloc, yloc, zloc).
+
+This is disabled by default
 
 * **Parameter** – `boolean`
   * **Parameter type** – `b`

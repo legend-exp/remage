@@ -21,6 +21,7 @@
 
 #include "G4Allocator.hh"
 #include "G4THitsCollection.hh"
+#include "G4ThreeVector.hh"
 #include "G4TouchableHandle.hh"
 #include "G4VHit.hh"
 #include "G4VSensitiveDetector.hh"
@@ -55,6 +56,7 @@ class RMGOpticalDetectorHit : public G4VHit {
     int detector_uid = -1;                ///< Remage unique identifier of the absorbing detector.
     double photon_wavelength = 0.;        ///< Absorbed-photon wavelength (Geant4 length units).
     double global_time = -1;              ///< Global time at absorption (Geant4 time units).
+    G4ThreeVector global_position;        ///< Global position at absorption.
 };
 
 using RMGOpticalDetectorHitsCollection = G4THitsCollection<RMGOpticalDetectorHit>;
