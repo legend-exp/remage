@@ -51,7 +51,7 @@ jobs:
         !contains(github.event.head_commit.message, '[skip val]')
       )
 
-    container: docker://legendexp/remage-base:stable
+    container: docker://legendexp/remage-base:G4.11.5
 
     permissions:
       contents: read

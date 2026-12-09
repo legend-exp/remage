@@ -26,6 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         container_version:
+          - G4.11.5
           - latest
           - stable
           - slim
