@@ -278,7 +278,7 @@ void RMGPhysics::ConstructProcess() {
     RMGLog::Out(RMGLog::detail, "Adding hadronic inelastic physics");
     hPhysics->ConstructProcess();
 
-#if G4VERSION_NUMBER >= 1140
+#if G4VERSION_NUMBER >= 1140 && G4VERSION_NUMBER < 1150
     // the issue only affects the NeutronHPCaptureXS cross-section data, so inspect the data sets
     // actually attached to the neutron capture process instead of guessing from the selected
     // hadronic physics list
@@ -294,8 +294,9 @@ void RMGPhysics::ConstructProcess() {
       if (uses_hp_capture_xs) {
         RMGLog::Out(
             RMGLog::warning,
-            "Be cautious: neutron capture cross-sections in Geant4 11.4.0 and above are wrong for "
-            "some isotopes in the NeutronHPCaptureXS model. See https://geant4-forum.web.cern.ch/t/"
+            "Be cautious: neutron capture cross-sections in Geant4 11.4.x are wrong for some "
+            "isotopes in the NeutronHPCaptureXS model. See "
+            "https://geant4-forum.web.cern.ch/t/"
             "capture-cross-section-issues-using-shielding-in-g4-11-4/15082 for more details."
         );
       }
@@ -405,10 +406,12 @@ void RMGPhysics::ConstructProcess() {
     if (!proc_manager) continue;
 
     auto user_special_cut = proc_manager->GetProcess("UserSpecialCut");
-    if (!user_special_cut) continue;
-
-    proc_manager->RemoveProcess(user_special_cut);
-    proc_manager->AddDiscreteProcess(new RMGSelectiveEkinMinCutProcess());
+    if (user_special_cut) proc_manager->RemoveProcess(user_special_cut);
+    // mirror the logic in G4StepLimiterPhysics in <= 11.4 to attach UserSpecialCuts, and do it
+    // here, even when no default UserSpecialCuts are added as process.
+    if (!particle->IsShortLived()) {
+      proc_manager->AddDiscreteProcess(new RMGSelectiveEkinMinCutProcess());
+    }
   }
 }
 
