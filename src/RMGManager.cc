@@ -35,6 +35,10 @@
 #include "G4UIExecutive.hh"
 #include "G4UImanager.hh"
 #include "G4VUserPhysicsList.hh"
+#include "G4Version.hh"
+#if G4VERSION_NUMBER >= 1150
+#include "G4GeometryManager.hh"
+#endif
 #include "G4VisExecutive.hh"
 #include "G4VisManager.hh"
 #include "Randomize.hh"
@@ -104,6 +108,21 @@ void RMGManager::Initialize() {
     }
     fG4RunManager->SetPrimaryTransformer(new RMGPrimaryTransformer());
   }
+
+#if G4VERSION_NUMBER >= 1150
+  // since Geant4 11.5, overlap checks, G4LogicalVolume::GetMass() and the Monte Carlo
+  // volume/surface estimates of G4VSolid spawn a local thread pool (sized to the number of cores)
+  // if no Geant4 task pool exists, e.g. with the serial run manager. With multiple remage-cpp
+  // processes running in parallel, this would heavily oversubscribe the machine. These settings
+  // can still be overridden with /geometry/test/forceSerial* commands in the macro.
+  if (fMultiProcessing) {
+    RMGLog::Out(RMGLog::detail, "Forcing serial geometry checks and estimates (multiprocessing)");
+    auto geom_manager = G4GeometryManager::GetInstance();
+    geom_manager->ForceSerialOverlapsCheck();
+    geom_manager->ForceSerialGetMass();
+    geom_manager->ForceSerialGetPointOnSurface();
+  }
+#endif
 
   if (!fPhysicsList) this->SetUpDefaultProcessesList();
   if (!fG4VisManager) this->SetUpDefaultG4VisManager();
