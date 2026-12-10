@@ -24,6 +24,7 @@ WORLD_HALF_M = 8
 N_EVENTS = 300
 
 MACRO = """
+/RMG/Geometry/GDMLDisableOverlapCheck
 /RMG/Output/ActivateOutputScheme Vertex
 
 /run/initialize
