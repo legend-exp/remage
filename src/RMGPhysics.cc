@@ -439,8 +439,18 @@ void RMGPhysics::ConstructOptical() {
   wls_proc->SetVerboseLevel(G4VModularPhysicsList::verboseLevel);
   cerenkov_proc->SetVerboseLevel(G4VModularPhysicsList::verboseLevel);
 
-  if (fUseOpticalCustomWLS) {
-    auto wls_proc_wrapped = new RMGOpWLSProcess();
+  // the geometry (and thus all materials) is already constructed at this point.
+  bool need_fast_fiber = false;
+  if (fUseOpticalFastFiber) {
+    for (auto mat : *G4Material::GetMaterialTable()) {
+      auto mpt = mat->GetMaterialPropertiesTable();
+      if (mpt && mpt->GetProperty("RMG_FASTFIB_ATTENUATION")) need_fast_fiber = true;
+    }
+  }
+
+  // only wrap the WLS process if any of the features is used, to keep the process name.
+  if (fUseOpticalCustomWLS || need_fast_fiber) {
+    auto wls_proc_wrapped = new RMGOpWLSProcess("RMG", fOptical, fUseOpticalCustomWLS, need_fast_fiber);
     wls_proc_wrapped->RegisterProcess(wls_proc);
     wls_proc = wls_proc_wrapped;
   }
@@ -677,6 +687,22 @@ void RMGPhysics::DefineCommands() {
       )
       .SetGuidance(
           std::string("This is ") + (fUseOpticalCustomWLS ? "enabled" : "disabled") + " by default"
+      )
+      .SetParameterName("boolean", true)
+      .SetDefaultValue("true")
+      .SetStates(G4State_PreInit);
+
+  fMessenger->DeclareProperty("OpticalPhysicsFastFiber", fUseOpticalFastFiber)
+      .SetGuidance(
+          "Use the fast transport model for WLS fibers, for materials with the material property "
+          "RMG_FASTFIB_ATTENUATION."
+      )
+      .SetGuidance(
+          "Shifted photons are directly moved to the fiber end or killed, according to the "
+          "attenuation table."
+      )
+      .SetGuidance(
+          std::string("This is ") + (fUseOpticalFastFiber ? "enabled" : "disabled") + " by default"
       )
       .SetParameterName("boolean", true)
       .SetDefaultValue("true")

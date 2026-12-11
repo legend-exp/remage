@@ -16,6 +16,12 @@ set(PYTHON_SOURCES
     ${_r}/python/remage/post_proc.py
     ${_r}/python/remage/reshaping.py
     ${_r}/python/remage/utils.py
+    ${_r}/python/remage/fastfiber/__init__.py
+    ${_r}/python/remage/fastfiber/__main__.py
+    ${_r}/python/remage/fastfiber/analysis.py
+    ${_r}/python/remage/fastfiber/cli.py
+    ${_r}/python/remage/fastfiber/geometry.py
+    ${_r}/python/remage/fastfiber/simulation.py
     ${_r}/python/remage/geombench/__init__.py
     ${_r}/python/remage/geombench/__main__.py
     ${_r}/python/remage/geombench/cli.py
