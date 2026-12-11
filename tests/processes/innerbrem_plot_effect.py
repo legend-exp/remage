@@ -53,6 +53,7 @@ def plot_vertex_energy():
     plt.ylabel("Counts / bin")
     plt.yscale("log")
     plt.savefig("innerbrem-gamma-vertex-energy.output.png")
+    plt.savefig("innerbrem-gamma-vertex-energy.output.pdf")
     plt.show()
 
 
@@ -86,6 +87,7 @@ def plot_energy_comparison():
     plt.ylabel("counts / 10 keV")
     plt.legend()
     plt.savefig("innerbrem-signal.output.png")
+    plt.savefig("innerbrem-signal.output.pdf")
 
     # Plot the rebinned difference
     plt.subplots(figsize=(10, 3))
@@ -94,6 +96,7 @@ def plot_energy_comparison():
     plt.ylabel("counts difference / 20 keV")
     plt.legend()
     plt.savefig("innerbrem-difference.output.png")
+    plt.savefig("innerbrem-difference.output.pdf")
 
 
 plot_vertex_energy()

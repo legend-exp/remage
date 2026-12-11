@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import subprocess
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 
@@ -33,6 +34,7 @@ def style_axes(ax, xlabel, ylabel, title):
 def save(fig, name):
     fig.tight_layout()
     fig.savefig(name)
+    fig.savefig(Path(name).with_suffix(".pdf"))
     plt.close(fig)
 
 

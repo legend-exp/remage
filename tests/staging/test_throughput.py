@@ -84,6 +84,7 @@ def test_gamma_optical_event_rate_electron_stacking_is_faster():
     ax.legend(title="Distance from Source:")
     ax.grid(ls=":", color="gray", alpha=0.5)
     fig.savefig("throughput_distance_scan.output.png", dpi=300, bbox_inches="tight")
+    fig.savefig("throughput_distance_scan.output.pdf", dpi=300, bbox_inches="tight")
 
     for optical_rate, electron_rate, d in zip(
         rates["optical_stacking"], rates["electron_stacking"], distances, strict=True

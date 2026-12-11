@@ -222,4 +222,7 @@ def test_energy_consistency_is_safety_independent():
         fig.savefig(
             f"energy_spectrum_comparison_{d}cm.output.png", dpi=300, bbox_inches="tight"
         )
+        fig.savefig(
+            f"energy_spectrum_comparison_{d}cm.output.pdf", dpi=300, bbox_inches="tight"
+        )
         fig.clf()

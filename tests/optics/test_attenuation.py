@@ -152,3 +152,4 @@ def test_attenuation(attenuation: float):
     ax.set_ylabel("detected photons")
     ax.set_xlabel(r"distance to detector")
     fig.savefig(f"photon-attenuation-{attenuation}.output.png")
+    fig.savefig(f"photon-attenuation-{attenuation}.output.pdf")

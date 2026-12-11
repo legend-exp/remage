@@ -194,6 +194,7 @@ def plot_energy_range(energies, materials, had_physics, em_physics, outfiles):
             size=9,
         )
         fig.savefig(f"energy_loss_{material}_energy_range.output.png")
+        fig.savefig(f"energy_loss_{material}_energy_range.output.pdf")
         plt.clf()
 
 

@@ -140,6 +140,7 @@ plt.figtext(0.02, 0.04, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 # plt.tight_layout()
 plt.savefig(f"distance-ge-{point}.output.png")
+plt.savefig(f"distance-ge-{point}.output.pdf")
 
 
 assert are_distances_good

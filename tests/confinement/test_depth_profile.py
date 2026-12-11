@@ -197,6 +197,7 @@ for profile, res in results.items():
     plt.figtext(0.1, 0.02, caption, wrap=True, ha="left", fontsize=10)
     plt.tight_layout(rect=[0, 0.06, 1, 1])
     plt.savefig(f"depth-profile-{cfg['slug']}.output.png")
+    plt.savefig(f"depth-profile-{cfg['slug']}.output.pdf")
     plt.close(fig)
 
     assert sigma < 5, (
@@ -229,4 +230,5 @@ caption = (
 plt.figtext(0.05, 0.02, caption, wrap=True, ha="left", fontsize=10)
 plt.tight_layout(rect=[0, 0.08, 1, 1])
 plt.savefig("depth-profile-containment.output.png")
+plt.savefig("depth-profile-containment.output.pdf")
 plt.close(fig)

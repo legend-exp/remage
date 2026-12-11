@@ -127,6 +127,7 @@ plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 
 plt.savefig(f"{out_path}-xy.output.png")
+plt.savefig(f"{out_path}-xy.output.pdf")
 
 # x-z
 fig, ax = plt.subplots(1, 5, figsize=(10, 6), sharey=True)
@@ -153,6 +154,7 @@ plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 
 plt.savefig(f"{out_path}-xz.output.png")
+plt.savefig(f"{out_path}-xz.output.pdf")
 
 # now plot the fraction in each detector
 fraction_vert = []
@@ -235,5 +237,6 @@ plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 
 plt.savefig(f"{out_path}-ratios.output.png")
+plt.savefig(f"{out_path}-ratios.output.pdf")
 
 assert sigma < 5

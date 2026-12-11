@@ -213,6 +213,7 @@ def test_muon_staging_backend_memory():
         log=True,
     )
     fig.savefig("muon_stress_backend_memory.output.png", dpi=300, bbox_inches="tight")
+    fig.savefig("muon_stress_backend_memory.output.pdf", dpi=300, bbox_inches="tight")
     fig.clf()
 
     fig, ax = plt.subplots()
@@ -224,6 +225,7 @@ def test_muon_staging_backend_memory():
         title="Muon Shower Processing Rate by Staging Backend",
     )
     fig.savefig("muon_stress_backend_rate.output.png", dpi=300, bbox_inches="tight")
+    fig.savefig("muon_stress_backend_rate.output.pdf", dpi=300, bbox_inches="tight")
     fig.clf()
 
     def rss(mode, backend):

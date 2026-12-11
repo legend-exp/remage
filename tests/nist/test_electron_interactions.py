@@ -144,6 +144,7 @@ def test_electron_range_distributions(mat: str):
     ax.legend()
     ax.grid()
     fig.savefig(f"e-range-{mat}-distributions.output.png")
+    fig.savefig(f"e-range-{mat}-distributions.output.pdf")
 
 
 def test_electron_range_vs_energy(mat: str, density: float, estar_data: ak.Array):
@@ -205,6 +206,7 @@ def test_electron_range_vs_energy(mat: str, density: float, estar_data: ak.Array
     leg = ax.legend()
     leg.legend_handles[1].set(array=None, ec="black", fc="black")
     fig.savefig(f"e-range-{mat}-vs-estar.output.png")
+    fig.savefig(f"e-range-{mat}-vs-estar.output.pdf")
 
 
 def test_electron_stopping_power_vs_energy(
@@ -282,6 +284,7 @@ def test_electron_stopping_power_vs_energy(
     ax.set_xscale("log")
 
     fig.savefig(f"e-stopping-power-{mat}-vs-estar.output.png")
+    fig.savefig(f"e-stopping-power-{mat}-vs-estar.output.pdf")
 
 
 for mat, density in mats.items():

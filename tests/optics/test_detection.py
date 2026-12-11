@@ -90,3 +90,4 @@ def test_detection():
     ax.set_ylabel("fraction of detected photons")
     ax.set_xlabel(r"$(1-R) \cdot \epsilon$")
     fig.savefig("photon-detection.output.png")
+    fig.savefig("photon-detection.output.pdf")

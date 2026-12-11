@@ -365,6 +365,7 @@ caption += "Primaries are grouped by the surface with each shown in a different 
 plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 plt.savefig(f"{out_path}-3d.output.png")
+plt.savefig(f"{out_path}-3d.output.pdf")
 
 # 2D plots
 fig, ax = plt.subplots(1, 3, figsize=(8, 6))
@@ -389,6 +390,7 @@ caption += "Primaries are grouped by the surface with each shown in a different 
 plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 plt.savefig(f"{out_path}-projections.output.png")
+plt.savefig(f"{out_path}-projections.output.pdf")
 
 # statistical test
 fraction_vert = []
@@ -472,5 +474,6 @@ caption += (
 plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 plt.savefig(f"{out_path}-ratios.output.png")
+plt.savefig(f"{out_path}-ratios.output.pdf")
 
 assert sigma < 5
