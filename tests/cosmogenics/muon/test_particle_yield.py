@@ -39,6 +39,7 @@ AVERAGE_A = {
 }
 
 macro = """
+/RMG/Geometry/GDMLDisableOverlapCheck
 /RMG/Processes/HadronicPhysics {had_physics}
 /RMG/Processes/LowEnergyEMPhysics {em_physics}
 /RMG/Processes/DefaultProductionCut {production_cut} mm
