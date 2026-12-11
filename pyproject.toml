@@ -31,7 +31,7 @@ dynamic = ["version"]
 dependencies = [
   "legend-pydataobj >=2",
   "legend-lh5io >=0.2",
-  "pygama >=2.2.3",
+  "pygama >=2.7.1",
   "colorlog",
   "rich",
   "mplhep",
