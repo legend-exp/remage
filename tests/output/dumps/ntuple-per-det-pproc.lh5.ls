@@ -125,7 +125,8 @@
 │       └── wavelength · array<1>{array<1>{real}} 
 │           ├── cumulative_length · array<1>{real} 
 │           └── flattened_data · array<1>{real} ── {'units': 'nm'}
-├── tcm · table{row_in_table,table_key} ── {'hash_func': '(?<=stp/__by_uid__/det)\\d+', 'tables': "['stp/__by_uid__/det001', 'stp/__by_uid__/det002', 'stp/__by_uid__/det011', 'stp/__by_uid__/det012', 'stp/__by_uid__/det101', 'stp/__by_uid__/det102']"}
+├── tcm · table{i_event,row_in_table,table_key} ── {'hash_func': '(?<=stp/__by_uid__/det)\\d+', 'tables': "['stp/__by_uid__/det001', 'stp/__by_uid__/det002', 'stp/__by_uid__/det011', 'stp/__by_uid__/det012', 'stp/__by_uid__/det101', 'stp/__by_uid__/det102']"}
+│   ├── i_event · array<1>{real} 
 │   ├── row_in_table · array<1>{array<1>{real}} 
 │   │   ├── cumulative_length · array<1>{real} 
 │   │   └── flattened_data · array<1>{real} 

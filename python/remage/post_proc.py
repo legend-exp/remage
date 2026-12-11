@@ -370,6 +370,7 @@ def _reshape_and_build_tcm(
                 coin_windows=[0, time_window_in_us * 1000],
                 out_file=file,
                 out_name=group_path + "tcm",
+                channel_views=None,
                 wo_mode="write_safe",
             )
 
