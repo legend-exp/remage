@@ -190,6 +190,7 @@ def test_wls():
     ax.set_ylabel("number of detected photons")
     ax.set_xlabel("WLS disk thickness [mm]")
     fig.savefig("photon-wls.output.png")
+    fig.savefig("photon-wls.output.pdf")
 
     fig, ax = plt.subplots()
     for wls_thickness, sp in zip(x, spectra, strict=True):
@@ -197,6 +198,7 @@ def test_wls():
     ax.legend()
     ax.set_yscale("log")
     fig.savefig("photon-wls-spectrum.output.png")
+    fig.savefig("photon-wls-spectrum.output.pdf")
 
 
 def test_wls_time():
@@ -217,6 +219,7 @@ def test_wls_time():
         ax.set_ylabel("arrival times [us]")
         ax.set_xlabel("wavelength [nm]")
         fig.savefig(f"photon-wls-times-{time_profile}.output.png")
+        fig.savefig(f"photon-wls-times-{time_profile}.output.pdf")
 
 
 def test_wls_photons():
@@ -242,3 +245,4 @@ def test_wls_photons():
     ax.set_ylabel("counts [a.u.]")
     ax.set_xlabel("number of emitted WLS photon")
     fig.savefig("photon-wls-photon-count.output.png")
+    fig.savefig("photon-wls-photon-count.output.pdf")

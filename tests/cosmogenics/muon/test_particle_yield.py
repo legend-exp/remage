@@ -1025,6 +1025,10 @@ def plot_neutron_yield_energy(
         f"neutron_yield_energy_scan_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
         bbox_inches="tight",
     )
+    fig.savefig(
+        f"neutron_yield_energy_scan_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
+        bbox_inches="tight",
+    )
     plt.close()
 
 
@@ -1102,6 +1106,10 @@ def plot_neutron_yield_had_physic(
     ax.grid(ls=":", color="black", alpha=0.5)
     fig.savefig(
         f"neutron_yield_had_physics_scan_{energy}_{material}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
+        bbox_inches="tight",
+    )
+    fig.savefig(
+        f"neutron_yield_had_physics_scan_{energy}_{material}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
         bbox_inches="tight",
     )
     plt.close()
@@ -1223,6 +1231,10 @@ def plot_neutron_yield_material(
         f"neutron_yield_material_scan_{energy}_{had_physic}_{em_physic}_{production_cut}.output.png",
         bbox_inches="tight",
     )
+    fig.savefig(
+        f"neutron_yield_material_scan_{energy}_{had_physic}_{em_physic}_{production_cut}.output.pdf",
+        bbox_inches="tight",
+    )
     plt.close()
 
 
@@ -1285,6 +1297,10 @@ def plot_neutron_yield_ekinmin(
     ax.legend()
     fig.savefig(
         f"neutron_yield_ekinmin_scan_{energy}_{had_physic}_{em_physic}_{production_cut}_{material}.output.png",
+        bbox_inches="tight",
+    )
+    fig.savefig(
+        f"neutron_yield_ekinmin_scan_{energy}_{had_physic}_{em_physic}_{production_cut}_{material}.output.pdf",
         bbox_inches="tight",
     )
     plt.close()
@@ -1463,6 +1479,10 @@ def plot_shower_dimensions(
         f"shower_dimensions_{energy}_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
         bbox_inches="tight",
     )
+    fig.savefig(
+        f"shower_dimensions_{energy}_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
+        bbox_inches="tight",
+    )
     plt.close()
 
 
@@ -1558,6 +1578,10 @@ def plot_neutron_production_processes(
     ax.legend()
     fig.savefig(
         f"neutron_production_processes_{energy}_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
+        bbox_inches="tight",
+    )
+    fig.savefig(
+        f"neutron_production_processes_{energy}_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
         bbox_inches="tight",
     )
     plt.close()
@@ -1799,6 +1823,10 @@ def plot_neutron_production_primary(
     ax.legend(title="n-mult in process")
     fig.savefig(
         f"neutron_production_particle_{energy}_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
+        bbox_inches="tight",
+    )
+    fig.savefig(
+        f"neutron_production_particle_{energy}_{material}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
         bbox_inches="tight",
     )
     plt.close()
@@ -2071,6 +2099,10 @@ def plot_neutron_production_primary_physics_list_comparison(
         f"neutron_production_particle_hadronic_{energy}_{material}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
         bbox_inches="tight",
     )
+    fig.savefig(
+        f"neutron_production_particle_hadronic_{energy}_{material}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
+        bbox_inches="tight",
+    )
     plt.close()
 
 
@@ -2275,6 +2307,10 @@ def plot_output(
         f"isotope_production_{name}_{material}_{energy}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
         bbox_inches="tight",
     )
+    fig.savefig(
+        f"isotope_production_{name}_{material}_{energy}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
+        bbox_inches="tight",
+    )
     plt.close()
 
 
@@ -2351,6 +2387,10 @@ def plot_difference(
         f"isotope_production_diff_{material}_{energy}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
         bbox_inches="tight",
     )
+    fig.savefig(
+        f"isotope_production_diff_{material}_{energy}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
+        bbox_inches="tight",
+    )
     plt.close()
 
 
@@ -2396,6 +2436,10 @@ def plot_comparison(
     ax.legend()
     fig.savefig(
         f"isotope_production_comp_{material}_{energy}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.png",
+        bbox_inches="tight",
+    )
+    fig.savefig(
+        f"isotope_production_comp_{material}_{energy}_{had_physic}_{em_physic}_{production_cut}_{ekinmin_cut}.output.pdf",
         bbox_inches="tight",
     )
     plt.close()

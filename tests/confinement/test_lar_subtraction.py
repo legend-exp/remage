@@ -45,6 +45,7 @@ plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 
 plt.savefig(f"{args.plot}-xy.output.png")
+plt.savefig(f"{args.plot}-xy.output.pdf")
 
 # x-z
 fig, ax = plt.subplots(1, 1, figsize=(10, 6), sharey=True)
@@ -72,6 +73,7 @@ plt.figtext(0.1, 0.06, caption, wrap=True, ha="left", fontsize=11)
 plt.tight_layout(rect=[0, 0.12, 1, 1])
 
 plt.savefig(f"{args.plot}-xz.output.png")
+plt.savefig(f"{args.plot}-xz.output.pdf")
 
 
 sys.exit(0)

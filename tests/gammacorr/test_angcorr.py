@@ -148,3 +148,4 @@ def test_plot_gammacorr():
         ax.set_xlabel(r"$\cos(\theta)$")
         ax.legend()
         fig.savefig(f"gamma-angular-distribution-{Z}-{A}.output.png")
+        fig.savefig(f"gamma-angular-distribution-{Z}-{A}.output.pdf")

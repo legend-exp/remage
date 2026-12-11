@@ -142,6 +142,7 @@ def simulate_and_plot(items, scintillate: bool, label: str):
         ax1.legend()
         ax2.set_xlabel(f"{label} photon wavelength [nm]")
         fig.savefig(f"{label.lower()}-{particle}.output.png")
+        fig.savefig(f"{label.lower()}-{particle}.output.pdf")
 
     # plot linear dependency.
     endpoint = max(max(r) for r in results.values()) * 1.1
@@ -165,6 +166,7 @@ def simulate_and_plot(items, scintillate: bool, label: str):
     ax.set_xlim([0, endpoint])
     ax.legend()
     fig.savefig(f"{label.lower()}-yield.output.png")
+    fig.savefig(f"{label.lower()}-yield.output.pdf")
 
 
 def test_scintillate():

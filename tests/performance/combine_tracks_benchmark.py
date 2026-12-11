@@ -163,4 +163,5 @@ ax_time.legend(h1 + h2, l1 + l2, loc="best")
 
 fig.tight_layout()
 plt.savefig("combine-tracks-benchmark.output.png")
+plt.savefig("combine-tracks-benchmark.output.pdf")
 plt.close()

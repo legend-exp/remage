@@ -57,6 +57,7 @@ def plot_energy():
     ax.grid()
 
     fig.savefig("double-beta-e-combined-primary-energy.output.png")
+    fig.savefig("double-beta-e-combined-primary-energy.output.pdf")
 
 
 def plot_majoron():
@@ -82,6 +83,7 @@ def plot_majoron():
     ax.grid()
 
     fig.savefig("double-beta-majoron-combined-primary-energy.output.png")
+    fig.savefig("double-beta-majoron-combined-primary-energy.output.pdf")
 
     # a larger spectral index moves the spectrum to lower energies. The mean energies must be
     # significantly different, otherwise two processes produce the same spectrum.
@@ -144,6 +146,7 @@ def plot_excited_states():
 
     fig.tight_layout()
     fig.savefig("double-beta-excited-states-primary-energy.output.png")
+    fig.savefig("double-beta-excited-states-primary-energy.output.pdf")
 
 
 def get_primary_electron_angle(filename):
@@ -197,6 +200,7 @@ def plot_angles():
     ax.grid()
 
     fig.savefig("double-beta-e-primary-opening-angle.output.png")
+    fig.savefig("double-beta-e-primary-opening-angle.output.pdf")
 
 
 plot_angles()
