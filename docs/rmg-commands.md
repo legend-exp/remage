@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Reference of all /RMG/ macro commands of remage, with their
+      parameters, allowed values and defaults. Generated from the source
+      code.
+---
+
 Macro commands
 ==============
 

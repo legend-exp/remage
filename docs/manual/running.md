@@ -1,3 +1,13 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Running the remage executable: command line options (GDML files, macros,
+      output file, overwrite, threads or processes, verbosity, macro
+      substitutions), parallel execution, batch versus interactive mode, and
+      running from Python.
+---
+
 (manual-running)=
 
 # Running simulations

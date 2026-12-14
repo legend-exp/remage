@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      The remage Docker container images: the base image with all dependencies,
+      for development, and the remage image with the executable and Python
+      package.
+---
+
 (manual-containers)=
 
 # Software containers

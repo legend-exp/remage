@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Providing the experimental geometry as GDML files (or in C++), registering
+      sensitive detectors with an output scheme and a unique id, inspecting and
+      checking the geometry, and step limits per volume.
+---
+
 (manual-geometry)=
 
 # Experimental geometry

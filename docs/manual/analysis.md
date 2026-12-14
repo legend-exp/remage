@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Analyzing remage output in Python: building events from the
+      time-coincidence map with awkward arrays, and further post-processing
+      (e.g. HPGe pulse shape emulation, optical maps) with reboost.
+---
+
 (manual-analysis)=
 
 # Analyzing simulation output

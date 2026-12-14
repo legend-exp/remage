@@ -1,3 +1,13 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Vertex confinement: sample primary vertex positions in the bulk or on the
+      surface of physical volumes or geometrical solids. Selecting volumes,
+      sampling modes, depth profiles, weighting, and examples such as decays in
+      all HPGe detectors.
+---
+
 (manual-confinement)=
 
 # Vertex confinement

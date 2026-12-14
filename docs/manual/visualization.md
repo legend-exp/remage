@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Visualizing geometries and simulated events: the legend-pygeom-vis viewer,
+      built-in Geant4 visualization, offscreen rendering, and interactive
+      sessions.
+---
+
 # Visualization
 
 ## The `legend-pygeom-vis` viewer

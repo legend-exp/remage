@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      The remage-geombench tool: profile the Geant4 navigation speed of a GDML
+      geometry to find slow volumes and compare geometry variants. Options,
+      reading the timing maps, workflow examples and optimization tips.
+---
+
 (manual-geombench)=
 
 # Geometry benchmarking
