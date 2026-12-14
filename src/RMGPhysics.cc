@@ -87,6 +87,7 @@
 #include "RMGLog.hh"
 #include "RMGNeutronCaptureProcess.hh"
 #include "RMGOpWLSProcess.hh"
+#include "RMGPhotonEvaporation.hh"
 #include "RMGSelectiveEkinMinCutProcess.hh"
 #include "RMGTools.hh"
 
@@ -394,6 +395,19 @@ void RMGPhysics::ConstructProcess() {
   } else {
     RMGLog::Out(RMGLog::detail, "Inner Bremsstrahlung is disabled");
   }
+
+#if G4VERSION_NUMBER >= 1140
+  // Since Geant4 11.4, G4GammaTransition only emits internal-conversion electrons if the
+  // fragment has shell electrons, but only the radioactive-decay code sets them. Neutron
+  // radiative capture (G4NeutronRadCaptureHP, used by all HP physics lists) and the evaporation
+  // chain after inelastic interactions thus never produce IC electrons. This must happen after
+  // all hadronic models are constructed and G4RadioactiveDecayPhysics has set the de-excitation
+  // parameters, but before the physics tables are built.
+  if (fHadronicPhysicsListOption != HadronicPhysicsListOption::kNone) {
+    if (fFixDeexcitationIC) RMGPhotonEvaporation::InstallInPreCompoundHandler();
+    else RMGLog::Out(RMGLog::detail, "Not restoring internal conversion in de-excitation cascades");
+  }
+#endif
 
   // add step limits
   auto step_limits = new G4StepLimiterPhysics();
@@ -731,6 +745,22 @@ void RMGPhysics::DefineCommands() {
       .SetGuidance("Set max 2J for sampling of angular correlations")
       .SetParameterName("x", false)
       .SetRange("x > 0")
+      .SetStates(G4State_PreInit);
+
+  fMessenger->DeclareProperty("FixDeexcitationInternalConversion", fFixDeexcitationIC)
+      .SetGuidance(
+          "Restore internal conversion in gamma cascades of neutron capture and nuclear "
+          "de-excitation after inelastic reactions (Geant4 >= 11.4 only, ignored otherwise)"
+      )
+      .SetGuidance(
+          "Since Geant4 11.4, these cascades emit no internal-conversion electrons, as the "
+          "de-exciting nuclei carry no shell electrons. If enabled, Z electrons are assigned."
+      )
+      .SetGuidance(
+          std::string("This is ") + (fFixDeexcitationIC ? "enabled" : "disabled") + " by default"
+      )
+      .SetParameterName("boolean", true)
+      .SetDefaultValue("true")
       .SetStates(G4State_PreInit);
 
   fMessenger->DeclareMethod("StoreICLevelData", &RMGPhysics::SetStoreICLevelData)
