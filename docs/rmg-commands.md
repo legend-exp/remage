@@ -159,6 +159,7 @@ Commands for controlling physics processes
 * `EnableNeutronThermalScattering` – Use thermal scattering cross sections for neutrons
 * `EnableGammaAngularCorrelation` – Set correlated gamma emission flag
 * `GammaTwoJMAX` – Set max 2J for sampling of angular correlations
+* `FixDeexcitationInternalConversion` – Restore internal conversion in gamma cascades of neutron capture and nuclear de-excitation after inelastic reactions (Geant4 >= 11.4 only, ignored otherwise)
 * `StoreICLevelData` – Store e- internal conversion data
 * `UseGrabmayrsGammaCascades` – Use custom RMGNeutronCapture to apply Grabmayrs gamma cascades.
 * `EnableInnerBremsstrahlung` – Enable Inner Bremsstrahlung generation for beta decays
@@ -283,6 +284,20 @@ Set max 2J for sampling of angular correlations
 * **Parameter** – `x`
   * **Parameter type** – `i`
   * **Omittable** – `False`
+* **Allowed states** – `PreInit`
+
+### `/RMG/Processes/FixDeexcitationInternalConversion`
+
+Restore internal conversion in gamma cascades of neutron capture and nuclear de-excitation after inelastic reactions (Geant4 >= 11.4 only, ignored otherwise)
+
+Since Geant4 11.4, these cascades emit no internal-conversion electrons, as the de-exciting nuclei carry no shell electrons. If enabled, Z electrons are assigned.
+
+This is enabled by default
+
+* **Parameter** – `boolean`
+  * **Parameter type** – `b`
+  * **Omittable** – `True`
+  * **Default value** – `true`
 * **Allowed states** – `PreInit`
 
 ### `/RMG/Processes/StoreICLevelData`
