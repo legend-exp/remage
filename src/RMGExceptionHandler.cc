@@ -32,7 +32,7 @@ bool RMGExceptionHandler::Notify(
   if (code.starts_with("UIMAN")) { severity = FatalException; }
   // a command in a macro file was not found (error code 100).
   if (code == "UIMAN0123" && std::string(description).find("(100)") != std::string::npos) {
-    RMGLog::Out(RMGLog::error, RMGManager::kCommandNotFoundHint);
+    RMGLog::Out(RMGLog::error, RMGManager::CommandNotFoundHint());
   }
 
   // new warning in Geant4 11.4; sometimes happens in geometry optimization.

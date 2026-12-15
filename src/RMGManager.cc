@@ -56,6 +56,11 @@
 #endif
 
 RMGManager* RMGManager::fRMGManager = nullptr;
+const char* RMGManager::CommandNotFoundHint() {
+  return "The command does not exist (yet). Some commands are only defined after "
+         "/run/initialize, /RMG/Generator/Confine or /RMG/Generator/Select. Run "
+         "'remage --list-commands' to list all commands and when they are available.";
+}
 
 std::atomic<bool> RMGManager::fAbortRun = false;
 
@@ -191,7 +196,7 @@ void RMGManager::Run() {
                 RMGLog::fatal,
                 "Illegal command: '{}'{}",
                 line,
-                return_code == fCommandNotFound ? std::string(". ") + kCommandNotFoundHint : ""
+                return_code == fCommandNotFound ? std::string(". ") + CommandNotFoundHint() : ""
             );
           }
         }
