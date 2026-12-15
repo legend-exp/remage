@@ -258,7 +258,8 @@ void RMGInnerBremsstrahlungProcess::DefineCommands() {
     fMessenger = std::make_unique<G4GenericMessenger>(
         nullptr,
         "/RMG/Processes/InnerBremsstrahlung/",
-        "Commands for controlling the inner bremsstrahlung process"
+        "Commands for controlling the inner bremsstrahlung process. "
+        "Available after /run/initialize, if /RMG/Processes/EnableInnerBremsstrahlung is set."
     );
 
     fMessenger->DeclareProperty("BiasingFactor", fBiasingFactor)

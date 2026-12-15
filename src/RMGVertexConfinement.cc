@@ -1367,7 +1367,8 @@ void RMGVertexConfinement::DefineCommands() {
       std::make_unique<G4GenericMessenger>(
           this,
           "/RMG/Generator/Confinement/",
-          "Commands for controlling primary confinement"
+          "Commands for controlling primary confinement. "
+          "Available after /RMG/Generator/Confine Volume."
       )
   );
 

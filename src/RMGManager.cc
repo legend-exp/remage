@@ -33,6 +33,7 @@
 #include "G4StateManager.hh"
 #include "G4Threading.hh"
 #include "G4UIExecutive.hh"
+#include "G4UIcommandStatus.hh"
 #include "G4UImanager.hh"
 #include "G4VUserPhysicsList.hh"
 #include "G4VisExecutive.hh"
@@ -185,7 +186,14 @@ void RMGManager::Run() {
       while (std::getline(ss, line, '\n')) {
         if (!line.empty()) {
           auto return_code = UI->ApplyCommand(line);
-          if (return_code != 0) { RMGLog::OutFormat(RMGLog::fatal, "Illegal command: '{}'", line); }
+          if (return_code != 0) {
+            RMGLog::OutFormat(
+                RMGLog::fatal,
+                "Illegal command: '{}'{}",
+                line,
+                return_code == fCommandNotFound ? std::string(". ") + kCommandNotFoundHint : ""
+            );
+          }
         }
       }
       continue;

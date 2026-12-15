@@ -136,7 +136,9 @@ void RMGParticleFilterScheme::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Output/ParticleFilter/",
-      "Commands for filtering particles out by PDG encoding."
+      "Commands for filtering particles out by PDG encoding. "
+      "Available if activated with /RMG/Output/ActivateOutputScheme "
+      "ParticleFilter."
   );
 
   fMessenger->DeclareMethod("AddParticle", &RMGParticleFilterScheme::AddParticle)

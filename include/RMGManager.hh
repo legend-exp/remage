@@ -67,6 +67,14 @@ class RMGManager {
     RMGManager(RMGManager&&) = delete;
     RMGManager& operator=(RMGManager&&) = delete;
 
+    /** @brief Hint printed when a macro command is not found. */
+    static constexpr const char* kCommandNotFoundHint = "The command does not exist (yet). Some "
+                                                        "commands are only defined after "
+                                                        "/run/initialize, /RMG/Generator/Confine "
+                                                        "or /RMG/Generator/Select. Run "
+                                                        "'remage --list-commands' to list all "
+                                                        "commands and when they are available.";
+
     // getters
     /**
      * @brief Retrieves the singleton instance of RMGManager.

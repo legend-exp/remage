@@ -26,7 +26,8 @@ void RMGVertexFromPoint::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Generator/Confinement/FromPoint/",
-      "Commands for controlling vertex positions at fixed point"
+      "Commands for controlling vertex positions at fixed point. "
+      "Available after /RMG/Generator/Confine FromPoint."
   );
 
   fMessenger->DeclareProperty("Position", fVertex)

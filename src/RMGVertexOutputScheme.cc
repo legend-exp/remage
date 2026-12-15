@@ -154,7 +154,9 @@ void RMGVertexOutputScheme::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Output/Vertex/",
-      "Commands for controlling output of primary vertices."
+      "Commands for controlling output of primary vertices. "
+      "Available if a detector is registered or the Vertex output scheme is "
+      "activated."
   );
 
   fMessenger->DeclareProperty("StorePrimaryParticleInformation", fStorePrimaryParticleInformation)
