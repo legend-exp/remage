@@ -187,6 +187,14 @@ target_link_libraries(
   PRIVATE CLI11::CLI11 magic_enum::magic_enum)
 set_target_properties(remage-cli-cpp PROPERTIES OUTPUT_NAME remage-cpp)
 
+# executable for the built-in example simulation
+add_executable(remage-example-cli ${_root}/src/remage-example.cc)
+target_link_libraries(
+  remage-example-cli
+  PUBLIC remage
+  PRIVATE CLI11::CLI11)
+set_target_properties(remage-example-cli PROPERTIES OUTPUT_NAME remage-example-cpp)
+
 # executable for dumping all docs
 add_executable(remage-doc-dump-cli ${_root}/src/remage-doc-dump.cc)
 target_link_libraries(
@@ -235,4 +243,5 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/include/RMGConfig.hh
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/remage)
 
 # install CLI binaries
-install(TARGETS remage-cli-cpp remage-doc-dump-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS remage-cli-cpp remage-example-cli remage-doc-dump-cli
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
