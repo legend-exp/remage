@@ -46,11 +46,12 @@ def _run_remage_cpp(
     args: Sequence[str] | None = None,
     is_cli: bool = False,
     num_procs: int | None = 0,
+    remage_exe: Path | None = None,
 ) -> tuple[list[int], list[signal.Signals | None], IpcResult]:
     """run the remage-cpp executable and return the exit code as seen in bash."""
     logger = logging.getLogger("remage")
 
-    remage_exe = find_remage_cpp()
+    remage_exe = remage_exe or find_remage_cpp()
 
     # open pipe for IPC C++ -> python.
     pipe_i_r, pipe_i_w = os.pipe()
@@ -376,6 +377,7 @@ def remage_run_from_args(
     raise_on_error: bool = True,
     raise_on_warning: bool = False,
     extra_tmp_files: Sequence[str | Path] = (),
+    remage_exe: Path | None = None,
 ) -> tuple[int, IpcResult]:
     """
     Run the remage simulation utility with the provided args.
@@ -388,6 +390,8 @@ def remage_run_from_args(
         see :meth:`remage_run`
     raise_on_warning
         see :meth:`remage_run`
+    remage_exe
+        C++ executable to run, instead of ``remage-cpp``.
     """
     logger = rmg_logging.setup_log()
 
@@ -399,6 +403,7 @@ def remage_run_from_args(
   remage -g geometry.gdml -o output.lh5 -- run.mac
   remage -t 8 -m -g geometry.gdml -o output.lh5 -- run.mac
   remage --list-commands
+  remage-example -o output.lh5
 
 Exit code 0 means success, 2 means success with warnings, any other value an error.
 Documentation: https://remage.readthedocs.io""",
@@ -467,7 +472,7 @@ Documentation: https://remage.readthedocs.io""",
         return 0, IpcResult([])
 
     ec_list, termsig, ipc_info = _run_remage_cpp(
-        cpp_args, is_cli=args is None, num_procs=py_args.procs
+        cpp_args, is_cli=args is None, num_procs=py_args.procs, remage_exe=remage_exe
     )
     # aggregate worker exit codes by severity: any real failure (a code other
     # than 0 "success" or 2 "warnings only") dominates, and among those we keep
@@ -534,3 +539,11 @@ Documentation: https://remage.readthedocs.io""",
 def remage_cli() -> int:
     post_proc_module._main_is_remage_cli = True
     return remage_run_from_args(raise_on_error=False)[0]
+
+
+def remage_example_cli() -> int:
+    post_proc_module._main_is_remage_cli = True
+    return remage_run_from_args(
+        raise_on_error=False,
+        remage_exe=find_remage_cpp().with_name("remage-example-cpp"),
+    )[0]

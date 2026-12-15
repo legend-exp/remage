@@ -18,7 +18,8 @@ EXCLUDE_SYMBOLS = "CLI::*" "CLI" "FMT_*" "_g4rand" "bxdecay0_g4"
 # Exclude CLI utilities.
 EXCLUDE = "@DOXYGEN_INPUT_DIR@/src/remage.cc" \
           "@DOXYGEN_INPUT_DIR@/src/remage-from-lh5.cc" \
-          "@DOXYGEN_INPUT_DIR@/src/remage-doc-dump.cc"
+          "@DOXYGEN_INPUT_DIR@/src/remage-doc-dump.cc" \
+          "@DOXYGEN_INPUT_DIR@/src/remage-example.cc"
 
 # filled in only if the Geant4 tag file could be downloaded
 TAGFILES = @DOXYGEN_TAGFILES@
