@@ -391,7 +391,19 @@ def remage_run_from_args(
     """
     logger = rmg_logging.setup_log()
 
-    parser = argparse.ArgumentParser(allow_abbrev=False, add_help=False)
+    parser = argparse.ArgumentParser(
+        allow_abbrev=False,
+        add_help=False,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""EXAMPLES:
+  remage -g geometry.gdml -o output.lh5 -- run.mac
+  remage -t 8 -m -g geometry.gdml -o output.lh5 -- run.mac
+  remage --list-commands
+
+Exit code 0 means success, 2 means success with warnings, any other value an error.
+Documentation: https://remage.readthedocs.io""",
+    )
+    parser._optionals.title = "MORE OPTIONS"
 
     # python only arguments
     parser.add_argument(
@@ -415,7 +427,7 @@ def remage_run_from_args(
         metavar="",
         default=10,
         help=(
-            "Time window (in microseconds) used to reshape the output executable "
+            "Time window (in microseconds) used to reshape the output table "
             "(see remage docs). Default is 10 microseconds."
         ),
     )
@@ -483,7 +495,7 @@ def remage_run_from_args(
         # first blank line)
         help_text = parser.format_help()
         _, sep, options_text = help_text.partition("\n\n")
-        print(options_text if sep else help_text, end="")  # noqa: T201
+        print("\n" + (options_text if sep else help_text), end="")  # noqa: T201
 
     if ec not in [0, 2]:
         # remage had an error (::fatal -> ec==134 (SIGABRT); ::error -> ec==1)
