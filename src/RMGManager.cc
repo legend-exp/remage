@@ -189,7 +189,8 @@ void RMGManager::Run() {
       std::istringstream ss(expanded);
       std::string line;
       while (std::getline(ss, line, '\n')) {
-        if (!line.empty()) {
+        line = G4StrUtil::strip_copy(line);
+        if (!line.empty() && !line.starts_with('#')) {
           auto return_code = UI->ApplyCommand(line);
           if (return_code != 0) {
             RMGLog::OutFormat(
