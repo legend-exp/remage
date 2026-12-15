@@ -169,6 +169,10 @@ void RMGManager::Run() {
       );
   }
 
+  // Geant4 only prints a message and skips the run if /run/beamOn comes before /run/initialize.
+  // Refuse the command instead, so that the macro fails.
+  if (auto* beam_on = UI->FindCommand("/run/beamOn")) beam_on->AvailableForStates(G4State_Idle);
+
   // eventually execute macros
   for (const auto& macro : fMacroFilesOrContents) {
     if (std::filesystem::exists(macro)) {
