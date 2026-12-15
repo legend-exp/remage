@@ -57,6 +57,8 @@ The most useful options include:
   Logging levels are `debug`, `detail`, `summary`, `warning`, `error`, `fatal`,
   and `nothing` (e.g. `-l debug`).
 - `--version`/`--version-rich` – print version information and exit.
+- `--list-commands` – print all remage macro commands of the installed version,
+  with their parameters and the states in which they are allowed, and exit.
 - `-m, --merge-output-files` – merge thread-specific output files at the end of
   execution (see {ref}`manual-output`).
 - `--flat-output` – store each Geant4 step as its own row in the output (see

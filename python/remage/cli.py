@@ -433,7 +433,26 @@ def remage_run_from_args(
         action="store_true",
         help="Do not exit with exit code 2 when warnings occurred.",
     )
+    parser.add_argument(
+        "--list-commands",
+        action="store_true",
+        help="Print all remage macro commands with their parameters and exit.",
+    )
     py_args, cpp_args = parser.parse_known_args(args)
+
+    if py_args.list_commands:
+        doc_dump = find_remage_cpp().with_name("remage-doc-dump")
+        proc = subprocess.run(
+            [doc_dump, "--manual", "-"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            sys.stderr.write(proc.stdout + proc.stderr)
+            return proc.returncode, IpcResult([])
+        print(proc.stdout, end="")  # noqa: T201
+        return 0, IpcResult([])
 
     ec_list, termsig, ipc_info = _run_remage_cpp(
         cpp_args, is_cli=args is None, num_procs=py_args.procs

@@ -91,8 +91,8 @@ void list_tree(G4UIcommandTree* tree);
 int main(int argc, char** argv) {
   CLI::App app{"remage-doc-dump"};
   std::string html_dir, manual_file;
-  app.add_option("--html", html_dir, "GDML files")->type_name("FILE");
-  app.add_option("--manual", manual_file, "Output file for detector hits")->type_name("FILE");
+  app.add_option("--html", html_dir, "Directory for HTML file output")->type_name("FILE");
+  app.add_option("--manual", manual_file, "Output text file for the command reference")->type_name("FILE");
   CLI11_PARSE(app, argc, argv);
 
   RMGLog::SetLogLevel(RMGLog::summary);
@@ -119,12 +119,16 @@ int main(int argc, char** argv) {
   }
 
   if (!manual_file.empty()) {
-    RMGLog::Out(RMGLog::summary, "Export TXT to ", manual_file);
-    std::ofstream out(manual_file);
-    std::streambuf* coutbuf = std::cout.rdbuf();
-    std::cout.rdbuf(out.rdbuf());
+    std::ofstream out;
+    std::streambuf* coutbuf = nullptr;
+    if (manual_file != "-") {
+      RMGLog::Out(RMGLog::summary, "Export TXT to ", manual_file);
+      out.open(manual_file);
+      coutbuf = std::cout.rdbuf();
+      std::cout.rdbuf(out.rdbuf());
+    }
     list_tree(rmg_tree);
-    std::cout.rdbuf(coutbuf);
+    if (coutbuf) { std::cout.rdbuf(coutbuf); }
   }
 }
 
