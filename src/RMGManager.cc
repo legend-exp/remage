@@ -16,6 +16,7 @@
 #include "RMGManager.hh"
 
 #include <algorithm>
+#include <climits>
 #include <cstdlib>
 #include <filesystem>
 #include <iostream>
@@ -181,7 +182,8 @@ void RMGManager::Run() {
 
   // eventually execute macros
   for (const auto& macro : fMacroFilesOrContents) {
-    if (std::filesystem::exists(macro)) {
+    if (macro.size() <= NAME_MAX && macro.find('\n') == std::string::npos &&
+        macro.find('\r') == std::string::npos && std::filesystem::exists(macro)) {
       RMGLog::Out(RMGLog::summary, "Loading macro file: ", macro);
       UI->ApplyCommand("/control/execute " + macro);
     } else {
