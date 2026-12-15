@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Reference of all /RMG/ macro commands of remage, with their
+      parameters, allowed values and defaults. Generated from the source
+      code.
+---
+
 Macro commands
 ==============
 
@@ -145,7 +154,7 @@ Commands for controlling physics processes
 **Sub-directories:**
 
 * `/RMG/Processes/Stepping/` – Commands for controlling physics processes
-* `/RMG/Processes/InnerBremsstrahlung/` – Commands for controlling the inner bremsstrahlung process
+* `/RMG/Processes/InnerBremsstrahlung/` – Commands for controlling the inner bremsstrahlung process. Available after /run/initialize, if /RMG/Processes/EnableInnerBremsstrahlung is set.
 
 **Commands:**
 
@@ -417,7 +426,7 @@ Uses 1 us by default
 
 ## `/RMG/Processes/InnerBremsstrahlung/`
 
-Commands for controlling the inner bremsstrahlung process
+Commands for controlling the inner bremsstrahlung process. Available after /run/initialize, if /RMG/Processes/EnableInnerBremsstrahlung is set.
 
 
 **Commands:**
@@ -604,12 +613,12 @@ Commands for controlling generators
 
 **Sub-directories:**
 
-* `/RMG/Generator/Confinement/` – Commands for controlling primary confinement
-* `/RMG/Generator/MUSUNCosmicMuons/` – Commands for controlling the MUSUN µ generator
-* `/RMG/Generator/CosmicMuons/` – Commands for controlling the µ generator
-* `/RMG/Generator/Benchmark/` – Commands for controlling the benchmarking simulation
-* `/RMG/Generator/BxDecay0/` – Commands for controlling the BxDecay0 generator
-* `/RMG/Generator/FromFile/` – Commands for controlling reading event data from file
+* `/RMG/Generator/Confinement/` – Commands for controlling primary confinement. Available after /RMG/Generator/Confine Volume.
+* `/RMG/Generator/MUSUNCosmicMuons/` – Commands for controlling the MUSUN µ generator. Available after /RMG/Generator/Select MUSUNCosmicMuons.
+* `/RMG/Generator/CosmicMuons/` – Commands for controlling the µ generator. Available after /RMG/Generator/Select CosmicMuons.
+* `/RMG/Generator/Benchmark/` – Commands for controlling the benchmarking simulation. Available after /RMG/Generator/Select GeomBench.
+* `/RMG/Generator/BxDecay0/` – Commands for controlling the BxDecay0 generator. Available after /RMG/Generator/Select BxDecay0.
+* `/RMG/Generator/FromFile/` – Commands for controlling reading event data from file. Available after /RMG/Generator/Select FromFile.
 
 **Commands:**
 
@@ -638,7 +647,7 @@ Select event generator
 
 ## `/RMG/Generator/Confinement/`
 
-Commands for controlling primary confinement
+Commands for controlling primary confinement. Available after /RMG/Generator/Confine Volume.
 
 
 **Sub-directories:**
@@ -646,8 +655,8 @@ Commands for controlling primary confinement
 * `/RMG/Generator/Confinement/Physical/` – Commands for setting physical volumes up for primary confinement
 * `/RMG/Generator/Confinement/Geometrical/` – Commands for setting geometrical volumes up for primary confinement
 * `/RMG/Generator/Confinement/DepthProfile/` – Commands for configuring a depth profile that displaces surface-sampled vertices inward into the material. Only active when SampleOnSurface is true.
-* `/RMG/Generator/Confinement/FromFile/` – Commands for controlling reading event vertex positions from file
-* `/RMG/Generator/Confinement/FromPoint/` – Commands for controlling vertex positions at fixed point
+* `/RMG/Generator/Confinement/FromFile/` – Commands for controlling reading event vertex positions from file. Available after /RMG/Generator/Confine FromFile.
+* `/RMG/Generator/Confinement/FromPoint/` – Commands for controlling vertex positions at fixed point. Available after /RMG/Generator/Confine FromPoint.
 
 **Commands:**
 
@@ -1124,7 +1133,7 @@ Upper bound of the depth range for Uniform and TruncatedGaussian distributions. 
 
 ## `/RMG/Generator/Confinement/FromFile/`
 
-Commands for controlling reading event vertex positions from file
+Commands for controlling reading event vertex positions from file. Available after /RMG/Generator/Confine FromFile.
 
 
 **Commands:**
@@ -1159,7 +1168,7 @@ Uses "vtx" by default
 
 ## `/RMG/Generator/Confinement/FromPoint/`
 
-Commands for controlling vertex positions at fixed point
+Commands for controlling vertex positions at fixed point. Available after /RMG/Generator/Confine FromPoint.
 
 
 **Commands:**
@@ -1183,7 +1192,7 @@ Set the fixed vertex position.
 
 ## `/RMG/Generator/MUSUNCosmicMuons/`
 
-Commands for controlling the MUSUN µ generator
+Commands for controlling the MUSUN µ generator. Available after /RMG/Generator/Select MUSUNCosmicMuons.
 
 
 **Commands:**
@@ -1201,7 +1210,7 @@ Set the MUSUN input file
 
 ## `/RMG/Generator/CosmicMuons/`
 
-Commands for controlling the µ generator
+Commands for controlling the µ generator. Available after /RMG/Generator/Select CosmicMuons.
 
 
 **Commands:**
@@ -1428,7 +1437,7 @@ Maximum zenith angle of the generated muon position on the sphere
 
 ## `/RMG/Generator/Benchmark/`
 
-Commands for controlling the benchmarking simulation
+Commands for controlling the benchmarking simulation. Available after /RMG/Generator/Select GeomBench.
 
 
 **Commands:**
@@ -1532,7 +1541,7 @@ Sampling width in Z direction (negative = auto from world)
 
 ## `/RMG/Generator/BxDecay0/`
 
-Commands for controlling the BxDecay0 generator
+Commands for controlling the BxDecay0 generator. Available after /RMG/Generator/Select BxDecay0.
 
 
 **Commands:**
@@ -1573,7 +1582,7 @@ Set the isotope, process and energy level for the double beta decay mode of the 
 
 ## `/RMG/Generator/FromFile/`
 
-Commands for controlling reading event data from file
+Commands for controlling reading event data from file. Available after /RMG/Generator/Select FromFile.
 
 
 **Commands:**
@@ -1630,13 +1639,13 @@ Commands for controlling the simulation output
 
 **Sub-directories:**
 
-* `/RMG/Output/Germanium/` – Commands for controlling output from hits in germanium detectors.
-* `/RMG/Output/Optical/` – Commands for controlling output from hits in optical detectors.
-* `/RMG/Output/Vertex/` – Commands for controlling output of primary vertices.
-* `/RMG/Output/Scintillator/` – Commands for controlling output from hits in scintillator detectors.
-* `/RMG/Output/IsotopeFilter/` – Commands for filtering event out by created isotopes.
-* `/RMG/Output/Track/` – Commands for controlling output of track vertices.
-* `/RMG/Output/ParticleFilter/` – Commands for filtering particles out by PDG encoding.
+* `/RMG/Output/Germanium/` – Commands for controlling output from hits in germanium detectors. Available if a Germanium detector is registered.
+* `/RMG/Output/Optical/` – Commands for controlling output from hits in optical detectors. Available if an Optical detector is registered.
+* `/RMG/Output/Vertex/` – Commands for controlling output of primary vertices. Available if a detector is registered or the Vertex output scheme is activated.
+* `/RMG/Output/Scintillator/` – Commands for controlling output from hits in scintillator detectors. Available if a Scintillator detector is registered.
+* `/RMG/Output/IsotopeFilter/` – Commands for filtering event out by created isotopes. Available if activated with /RMG/Output/ActivateOutputScheme IsotopeFilter.
+* `/RMG/Output/Track/` – Commands for controlling output of track vertices. Available if activated with /RMG/Output/ActivateOutputScheme Track.
+* `/RMG/Output/ParticleFilter/` – Commands for filtering particles out by PDG encoding. Available if activated with /RMG/Output/ActivateOutputScheme ParticleFilter.
 
 **Commands:**
 
@@ -1701,7 +1710,7 @@ This setting is not respected by all output formats.
 
 ## `/RMG/Output/Germanium/`
 
-Commands for controlling output from hits in germanium detectors.
+Commands for controlling output from hits in germanium detectors. Available if a Germanium detector is registered.
 
 
 **Sub-directories:**
@@ -1982,7 +1991,7 @@ Uses 10 keV by default
 
 ## `/RMG/Output/Optical/`
 
-Commands for controlling output from hits in optical detectors.
+Commands for controlling output from hits in optical detectors. Available if an Optical detector is registered.
 
 
 **Commands:**
@@ -2029,7 +2038,7 @@ This is disabled by default
 
 ## `/RMG/Output/Vertex/`
 
-Commands for controlling output of primary vertices.
+Commands for controlling output of primary vertices. Available if a detector is registered or the Vertex output scheme is activated.
 
 
 **Commands:**
@@ -2089,7 +2098,7 @@ This is disabled by default
 
 ## `/RMG/Output/Scintillator/`
 
-Commands for controlling output from hits in scintillator detectors.
+Commands for controlling output from hits in scintillator detectors. Available if a Scintillator detector is registered.
 
 
 **Sub-directories:**
@@ -2319,7 +2328,7 @@ Uses 10 keV by default
 
 ## `/RMG/Output/IsotopeFilter/`
 
-Commands for filtering event out by created isotopes.
+Commands for filtering event out by created isotopes. Available if activated with /RMG/Output/ActivateOutputScheme IsotopeFilter.
 
 
 **Commands:**
@@ -2353,7 +2362,7 @@ This decision applies to all waiting tracks, including those deferred by other s
 
 ## `/RMG/Output/Track/`
 
-Commands for controlling output of track vertices.
+Commands for controlling output of track vertices. Available if activated with /RMG/Output/ActivateOutputScheme Track.
 
 
 **Commands:**
@@ -2457,7 +2466,7 @@ This is disabled by default
 
 ## `/RMG/Output/ParticleFilter/`
 
-Commands for filtering particles out by PDG encoding.
+Commands for filtering particles out by PDG encoding. Available if activated with /RMG/Output/ActivateOutputScheme ParticleFilter.
 
 
 **Commands:**
@@ -2580,12 +2589,12 @@ Set a file that lists a set of gamma cascade files for neutron capture on a spec
 
 **Sub-directories:**
 
-* `/RMG/Staging/OpticalPhotons/` – Commands for staging optical photon tracks.
-* `/RMG/Staging/Electrons/` – Commands for staging electron tracks.
+* `/RMG/Staging/OpticalPhotons/` – Commands for staging optical photon tracks. Available if activated with /RMG/Output/ActivateOutputScheme Staging.
+* `/RMG/Staging/Electrons/` – Commands for staging electron tracks. Available if activated with /RMG/Output/ActivateOutputScheme Staging.
 
 ## `/RMG/Staging/OpticalPhotons/`
 
-Commands for staging optical photon tracks.
+Commands for staging optical photon tracks. Available if activated with /RMG/Output/ActivateOutputScheme Staging.
 
 
 **Commands:**
@@ -2644,7 +2653,7 @@ If not specified, no temp files are created and memory consumption is uncapped.
 
 ## `/RMG/Staging/Electrons/`
 
-Commands for staging electron tracks.
+Commands for staging electron tracks. Available if activated with /RMG/Output/ActivateOutputScheme Staging.
 
 
 **Commands:**

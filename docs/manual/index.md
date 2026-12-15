@@ -1,3 +1,10 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Table of contents of the remage user manual.
+---
+
 # User Manual
 
 ```{toctree}

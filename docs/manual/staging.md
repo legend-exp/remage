@@ -1,3 +1,13 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Conditional tracking: defer optical photons or electrons and track them
+      only if the event fulfills a condition (e.g. energy deposited in a
+      detector), to speed up simulations with many low-energy secondaries.
+      Commands, checklist and examples.
+---
+
 (manual-staging)=
 
 # Conditional tracking: staging and suspending tracks

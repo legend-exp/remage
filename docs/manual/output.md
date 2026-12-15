@@ -1,3 +1,14 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Output files and their content: choosing output schemes (Germanium,
+      Scintillator, Optical, Calorimeter, track), table layout and naming,
+      physical units, data reduction (step clustering, event, isotope and
+      particle filters), LH5 reshaping, time-coincidence map, vertex table and
+      run metadata.
+---
+
 (manual-output)=
 
 # Output

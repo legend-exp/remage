@@ -67,6 +67,9 @@ class RMGManager {
     RMGManager(RMGManager&&) = delete;
     RMGManager& operator=(RMGManager&&) = delete;
 
+    /** @brief Hint printed when a macro command is not found. */
+    static const char* CommandNotFoundHint();
+
     // getters
     /**
      * @brief Retrieves the singleton instance of RMGManager.

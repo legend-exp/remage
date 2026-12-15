@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Overview of remage, a Geant4-based simulation framework for low-background
+      physics experiments: quick start, related Python packages for geometry,
+      file I/O and post-processing, and where to go next.
+---
+
 # remage
 
 _remage_ is a modern simulation framework for low-background physics

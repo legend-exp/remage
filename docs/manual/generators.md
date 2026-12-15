@@ -1,3 +1,13 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Event generators: vertex versus particle generation, the Geant4 General
+      Particle Source, radioactive decays and decay chains, double-beta decay
+      with BxDecay0, cosmic muons (EcoMug, MUSUN), and vertices and kinematics
+      read from files.
+---
+
 (manual-generators)=
 
 # Event generators

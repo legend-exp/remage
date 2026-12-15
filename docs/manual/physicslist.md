@@ -1,3 +1,13 @@
+---
+myst:
+  html_meta:
+    description: >-
+      The remage physics list: electromagnetic, optical, hadronic and
+      radioactive decay physics options, custom processes (inner bremsstrahlung,
+      gamma angular correlations, neutron capture gamma cascades, wavelength
+      shifting), production cuts and step limits.
+---
+
 # Physics list
 
 _remage_ uses a custom modular physics list built on top of Geant4’s standard

@@ -146,7 +146,8 @@ void RMGOpticalOutputScheme::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Output/Optical/",
-      "Commands for controlling output from hits in optical detectors."
+      "Commands for controlling output from hits in optical detectors. "
+      "Available if an Optical detector is registered."
   );
 
   fMessenger->DeclareProperty("StoreSinglePrecisionEnergy", fStoreSinglePrecisionEnergy)

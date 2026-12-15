@@ -231,7 +231,8 @@ void RMGGeneratorFromFile::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Generator/FromFile/",
-      "Commands for controlling reading event data from file"
+      "Commands for controlling reading event data from file. "
+      "Available after /RMG/Generator/Select FromFile."
   );
 
   fMessenger->DeclareMethod("FileName", &RMGGeneratorFromFile::OpenFile)

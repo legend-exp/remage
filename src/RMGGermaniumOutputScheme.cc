@@ -413,7 +413,8 @@ void RMGGermaniumOutputScheme::DefineCommands() {
       std::make_unique<G4GenericMessenger>(
           this,
           "/RMG/Output/Germanium/",
-          "Commands for controlling output from hits in germanium detectors."
+          "Commands for controlling output from hits in germanium detectors. "
+          "Available if a Germanium detector is registered."
       )
   );
 

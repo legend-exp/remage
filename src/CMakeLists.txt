@@ -188,7 +188,7 @@ target_link_libraries(
 set_target_properties(remage-cli-cpp PROPERTIES OUTPUT_NAME remage-cpp)
 
 # executable for dumping all docs
-add_executable(remage-doc-dump-cli EXCLUDE_FROM_ALL ${_root}/src/remage-doc-dump.cc)
+add_executable(remage-doc-dump-cli ${_root}/src/remage-doc-dump.cc)
 target_link_libraries(
   remage-doc-dump-cli
   PUBLIC remage
@@ -235,4 +235,4 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/include/RMGConfig.hh
         DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/remage)
 
 # install CLI binaries
-install(TARGETS remage-cli-cpp RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS remage-cli-cpp remage-doc-dump-cli RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

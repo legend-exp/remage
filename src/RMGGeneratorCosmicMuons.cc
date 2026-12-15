@@ -171,7 +171,8 @@ void RMGGeneratorCosmicMuons::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Generator/CosmicMuons/",
-      "Commands for controlling the µ generator"
+      "Commands for controlling the µ generator. "
+      "Available after /RMG/Generator/Select CosmicMuons."
   );
 
   fMessenger->DeclareMethod("SkyShape", &RMGGeneratorCosmicMuons::SetSkyShape)

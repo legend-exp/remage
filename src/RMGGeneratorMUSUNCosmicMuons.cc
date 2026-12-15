@@ -266,7 +266,8 @@ void RMGGeneratorMUSUNCosmicMuons::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Generator/MUSUNCosmicMuons/",
-      "Commands for controlling the MUSUN µ generator"
+      "Commands for controlling the MUSUN µ generator. "
+      "Available after /RMG/Generator/Select MUSUNCosmicMuons."
   );
 
   fMessenger->DeclareMethod("MUSUNFile", &RMGGeneratorMUSUNCosmicMuons::SetMUSUNFile)

@@ -17,6 +17,9 @@
 
 #include "G4ExceptionHandler.hh"
 
+#include "RMGLog.hh"
+#include "RMGManager.hh"
+
 bool RMGExceptionHandler::Notify(
     const char* originOfException,
     const char* exceptionCode,
@@ -27,6 +30,10 @@ bool RMGExceptionHandler::Notify(
   auto code = std::string(exceptionCode);
   // the UI manager aborts batch mode, but only emits warnings. Mark them as errors accordingly.
   if (code.starts_with("UIMAN")) { severity = FatalException; }
+  // a command in a macro file was not found (error code 100).
+  if (code == "UIMAN0123" && std::string(description).find("(100)") != std::string::npos) {
+    RMGLog::Out(RMGLog::error, RMGManager::CommandNotFoundHint());
+  }
 
   // new warning in Geant4 11.4; sometimes happens in geometry optimization.
   if (code == "G4GeomMgr099") { severity = IgnoreTheIssue; }

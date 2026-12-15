@@ -112,7 +112,8 @@ void RMGGeneratorDecay0::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Generator/BxDecay0/",
-      "Commands for controlling the BxDecay0 generator"
+      "Commands for controlling the BxDecay0 generator. "
+      "Available after /RMG/Generator/Select BxDecay0."
   );
   std::string isot_cand;
   for (const auto& isot : bxdecay0::background_isotopes()) { isot_cand += std::string(isot) + ' '; }

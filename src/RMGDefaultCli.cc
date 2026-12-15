@@ -52,7 +52,7 @@ void signal_handler(int) { RMGManager::AbortRunGracefully(); }
 
 void RMGDefaultCli::ParseCliArgs(int argc, char** argv) {
 
-  CLI::App app{"remage: simulation framework for germanium experiments"};
+  CLI::App app{"remage: Geant4-based simulation of low-background physics experiments"};
   SetupCli(app);
 
   try {

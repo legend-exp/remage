@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Extending remage in C++: linking against libremage with CMake, registering
+      custom classes (geometry, physics list, generators, output schemes),
+      starting the run and customizing the command line interface.
+---
+
 (manual-extending)=
 
 # Extending _remage_

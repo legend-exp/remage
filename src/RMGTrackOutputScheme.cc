@@ -199,7 +199,8 @@ void RMGTrackOutputScheme::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Output/Track/",
-      "Commands for controlling output of track vertices."
+      "Commands for controlling output of track vertices. "
+      "Available if activated with /RMG/Output/ActivateOutputScheme Track."
   );
 
   fMessenger->DeclareMethod("AddProcessFilter", &RMGTrackOutputScheme::AddProcessFilter)

@@ -330,7 +330,8 @@ void RMGScintillatorOutputScheme::DefineCommands() {
       std::make_unique<G4GenericMessenger>(
           this,
           "/RMG/Output/Scintillator/",
-          "Commands for controlling output from hits in scintillator detectors."
+          "Commands for controlling output from hits in scintillator detectors. "
+          "Available if a Scintillator detector is registered."
       )
   );
 

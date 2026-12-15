@@ -33,6 +33,7 @@
 #include "G4StateManager.hh"
 #include "G4Threading.hh"
 #include "G4UIExecutive.hh"
+#include "G4UIcommandStatus.hh"
 #include "G4UImanager.hh"
 #include "G4VUserPhysicsList.hh"
 #include "G4VisExecutive.hh"
@@ -55,6 +56,11 @@
 #endif
 
 RMGManager* RMGManager::fRMGManager = nullptr;
+const char* RMGManager::CommandNotFoundHint() {
+  return "The command does not exist (yet). Some commands are only defined after "
+         "/run/initialize, /RMG/Generator/Confine or /RMG/Generator/Select. Run "
+         "'remage --list-commands' to list all commands and when they are available.";
+}
 
 std::atomic<bool> RMGManager::fAbortRun = false;
 
@@ -169,6 +175,10 @@ void RMGManager::Run() {
       );
   }
 
+  // Geant4 only prints a message and skips the run if /run/beamOn comes before /run/initialize.
+  // Refuse the command instead, so that the macro fails.
+  if (auto* beam_on = UI->FindCommand("/run/beamOn")) beam_on->AvailableForStates(G4State_Idle);
+
   // eventually execute macros
   for (const auto& macro : fMacroFilesOrContents) {
     if (std::filesystem::exists(macro)) {
@@ -181,7 +191,14 @@ void RMGManager::Run() {
       while (std::getline(ss, line, '\n')) {
         if (!line.empty()) {
           auto return_code = UI->ApplyCommand(line);
-          if (return_code != 0) { RMGLog::OutFormat(RMGLog::fatal, "Illegal command: '{}'", line); }
+          if (return_code != 0) {
+            RMGLog::OutFormat(
+                RMGLog::fatal,
+                "Illegal command: '{}'{}",
+                line,
+                return_code == fCommandNotFound ? std::string(". ") + CommandNotFoundHint() : ""
+            );
+          }
         }
       }
       continue;

@@ -1165,8 +1165,9 @@ bool RMGVertexConfinement::ActualGenerateVertex(G4ThreeVector& vertex) {
       if (fUnionVolumes.empty()) {
         RMGLog::Out(
             RMGLog::fatal,
-            "'UnionAll' mode is set but ",
-            "no physical or no geometrical volumes have been added"
+            "No volumes to sample vertices from. Add physical volumes with ",
+            "/RMG/Generator/Confinement/Physical/AddVolume or solids with ",
+            "/RMG/Generator/Confinement/Geometrical/AddSolid"
         );
       }
 
@@ -1366,7 +1367,8 @@ void RMGVertexConfinement::DefineCommands() {
       std::make_unique<G4GenericMessenger>(
           this,
           "/RMG/Generator/Confinement/",
-          "Commands for controlling primary confinement"
+          "Commands for controlling primary confinement. "
+          "Available after /RMG/Generator/Confine Volume."
       )
   );
 

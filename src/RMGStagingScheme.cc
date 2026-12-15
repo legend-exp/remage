@@ -522,7 +522,8 @@ void RMGStagingScheme::DefineCommands() {
   fOpticalPhotonStagingMessengers = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Staging/OpticalPhotons/",
-      "Commands for staging optical photon tracks."
+      "Commands for staging optical photon tracks. "
+      "Available if activated with /RMG/Output/ActivateOutputScheme Staging."
   );
 
   fOpticalPhotonStagingMessengers
@@ -562,7 +563,8 @@ void RMGStagingScheme::DefineCommands() {
   fElectronStagingMessengers = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Staging/Electrons/",
-      "Commands for staging electron tracks."
+      "Commands for staging electron tracks. "
+      "Available if activated with /RMG/Output/ActivateOutputScheme Staging."
   );
 
   fElectronStagingMessengers->DeclareProperty("DeferToWaitingStage", fDeferElectronsToWaitingStage)

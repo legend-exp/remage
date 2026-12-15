@@ -1,3 +1,11 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Developer's guide for contributing to remage: structure of the executable,
+      installing dependencies, building, code style, testing and documentation.
+---
+
 (dev-guide)=
 
 # Developer's guide

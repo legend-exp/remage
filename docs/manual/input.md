@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Format of the input files (preferably LH5) with primary vertex positions
+      and particle kinematics read by remage, combining both, and behavior in
+      parallel runs. Such files can be produced with the revertex package.
+---
+
 (manual-input)=
 
 # Input event vertices and kinematics

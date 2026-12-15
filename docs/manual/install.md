@@ -1,3 +1,12 @@
+---
+myst:
+  html_meta:
+    description: >-
+      How to install remage: pre-built conda-forge packages (pixi, conda),
+      Docker and Apptainer container images, building from source, and Jupyter
+      with a container.
+---
+
 (manual-install)=
 
 # Installation

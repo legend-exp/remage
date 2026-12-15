@@ -69,7 +69,8 @@ void RMGGeomBench::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Generator/Benchmark/",
-      "Commands for controlling the benchmarking simulation"
+      "Commands for controlling the benchmarking simulation. "
+      "Available after /RMG/Generator/Select GeomBench."
   );
 
   fMessenger->DeclarePropertyWithUnit("IncrementX", "mm", user_increment[0])

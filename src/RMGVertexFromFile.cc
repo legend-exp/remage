@@ -123,7 +123,8 @@ void RMGVertexFromFile::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Generator/Confinement/FromFile/",
-      "Commands for controlling reading event vertex positions from file"
+      "Commands for controlling reading event vertex positions from file. "
+      "Available after /RMG/Generator/Confine FromFile."
   );
 
   fMessenger->DeclareMethod("FileName", &RMGVertexFromFile::OpenFile)

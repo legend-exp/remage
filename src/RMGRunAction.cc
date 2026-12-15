@@ -190,12 +190,22 @@ void RMGRunAction::BeginOfRunAction(const G4Run*) {
   }
 
   if (!fIsPersistencyEnabled && this->IsMaster()) {
+    const bool has_detectors = !RMGManager::Instance()
+                                    ->GetDetectorConstruction()
+                                    ->GetAllActiveOutputSchemes()
+                                    .empty();
+    if (!has_detectors && rmg_man->HasOutputFileName()) {
+      RMGLog::Out(
+          RMGLog::summary,
+          "No output is written to ",
+          rmg_man->GetOutputFileName(),
+          ": no detector is registered. Register detectors with "
+          "/RMG/Geometry/RegisterDetector before /run/initialize."
+      );
+    }
     // Warn user if persistency is disabled if there are detectors defined.
     auto level = RMGLog::summary;
-    if (!RMGManager::Instance()->GetDetectorConstruction()->GetAllActiveOutputSchemes().empty() &&
-        !rmg_man->HasOutputFileNameNone()) {
-      level = RMGLog::warning;
-    }
+    if (has_detectors && !rmg_man->HasOutputFileNameNone()) level = RMGLog::warning;
     RMGLog::Out(level, "Object persistency disabled");
   }
 
@@ -359,7 +369,12 @@ RMGRunAction::OutputFilePaths RMGRunAction::BuildOutputFile() const {
   auto path_for_overwrite = fs::path(GetWorkerTmpPath(path, path.extension().string()));
   if (fs::exists(path_for_overwrite) && !rmg_man->GetOutputOverwriteFiles() &&
       !rmg_man->GetOutputAppendToFiles()) {
-    RMGLog::Out(RMGLog::fatal, "Output file ", path_for_overwrite.string(), " does already exists.");
+    RMGLog::Out(
+        RMGLog::fatal,
+        "Output file ",
+        path_for_overwrite.string(),
+        " already exists. Pass -w/--overwrite to replace it or -a/--append to add to it."
+    );
   }
 
   auto ext = path.extension();

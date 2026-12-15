@@ -87,7 +87,9 @@ void RMGIsotopeFilterScheme::DefineCommands() {
   fMessenger = std::make_unique<G4GenericMessenger>(
       this,
       "/RMG/Output/IsotopeFilter/",
-      "Commands for filtering event out by created isotopes."
+      "Commands for filtering event out by created isotopes. "
+      "Available if activated with /RMG/Output/ActivateOutputScheme "
+      "IsotopeFilter."
   );
 
   fMessenger->DeclareMethod("AddIsotope", &RMGIsotopeFilterScheme::AddIsotope)

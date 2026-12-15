@@ -391,7 +391,19 @@ def remage_run_from_args(
     """
     logger = rmg_logging.setup_log()
 
-    parser = argparse.ArgumentParser(allow_abbrev=False, add_help=False)
+    parser = argparse.ArgumentParser(
+        allow_abbrev=False,
+        add_help=False,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""EXAMPLES:
+  remage -g geometry.gdml -o output.lh5 -- run.mac
+  remage -t 8 -m -g geometry.gdml -o output.lh5 -- run.mac
+  remage --list-commands
+
+Exit code 0 means success, 2 means success with warnings, any other value an error.
+Documentation: https://remage.readthedocs.io""",
+    )
+    parser._optionals.title = "MORE OPTIONS"
 
     # python only arguments
     parser.add_argument(
@@ -415,7 +427,7 @@ def remage_run_from_args(
         metavar="",
         default=10,
         help=(
-            "Time window (in microseconds) used to reshape the output executable "
+            "Time window (in microseconds) used to reshape the output table "
             "(see remage docs). Default is 10 microseconds."
         ),
     )
@@ -433,7 +445,26 @@ def remage_run_from_args(
         action="store_true",
         help="Do not exit with exit code 2 when warnings occurred.",
     )
+    parser.add_argument(
+        "--list-commands",
+        action="store_true",
+        help="Print all remage macro commands with their parameters and exit.",
+    )
     py_args, cpp_args = parser.parse_known_args(args)
+
+    if py_args.list_commands:
+        doc_dump = find_remage_cpp().with_name("remage-doc-dump")
+        proc = subprocess.run(
+            [doc_dump, "--manual", "-"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            sys.stderr.write(proc.stdout + proc.stderr)
+            return proc.returncode, IpcResult([])
+        print(proc.stdout, end="")  # noqa: T201
+        return 0, IpcResult([])
 
     ec_list, termsig, ipc_info = _run_remage_cpp(
         cpp_args, is_cli=args is None, num_procs=py_args.procs
@@ -464,7 +495,7 @@ def remage_run_from_args(
         # first blank line)
         help_text = parser.format_help()
         _, sep, options_text = help_text.partition("\n\n")
-        print(options_text if sep else help_text, end="")  # noqa: T201
+        print("\n" + (options_text if sep else help_text), end="")  # noqa: T201
 
     if ec not in [0, 2]:
         # remage had an error (::fatal -> ec==134 (SIGABRT); ::error -> ec==1)

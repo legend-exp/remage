@@ -1,3 +1,13 @@
+---
+myst:
+  html_meta:
+    description: >-
+      Step-by-step first simulation: build a GDML geometry with two HPGe
+      detectors in liquid argon with pyg4ometry and legend-pygeom-tools,
+      visualize events, write detector hits to an LH5 file and read them back in
+      Python.
+---
+
 (basic-tutorial)=
 
 # Basic Tutorial
