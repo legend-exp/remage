@@ -78,24 +78,8 @@ point for your own simulation:
 $ remage-example -o output.lh5
 ```
 
-The geometry has two identical halves. Each is a box of liquid argon (registered
-as a scintillator detector) in a silicon shell (optical detector), with a
-germanium box (germanium detector) and a thin lead plate (calorimeter) inside.
-The built-in macro simulates 1000 decays of {sup}`42`K at rest in the liquid
-argon, with optical physics on, the `Track` output scheme activated and optional
-output stored (track ids, particle velocities, optical photon positions and
-primary particles). The output tables are named after the detector volumes
-(`stp/det1`, `stp/scint1`, `stp/optdet1`, `stp/calo1`, ...). The run takes a few
-seconds.
-
-`remage-example` accepts the same options as `remage`, except `-g`. Macros given
-on the command line replace the built-in macro. To change the geometry, write it
-and the macro to a directory and run them with `remage`:
-
-```console
-$ remage-example --write-inputs example/
-$ remage -g example/example.gdml -o output.lh5 -- example/example.mac
-```
+Run `remage-example --help` for a description of the geometry, the simulated
+source and the output.
 
 (manual-parallel)=
 

@@ -191,8 +191,22 @@ class RMGExampleCli : public RMGDefaultCli {
     void SetupCli(CLI::App& app) override {
       RMGDefaultCli::SetupCli(app);
       app.description(
-          "remage-example: run a small simulation with a built-in geometry, to check the "
-          "installation and to start from"
+          "remage-example: run a small simulation with a geometry built into remage. Use it to "
+          "check an installation, to look at the output format, or as a starting point for your "
+          "own simulation.\n\n"
+          "The geometry has two identical halves. Each is a box of liquid argon (registered as a "
+          "scintillator detector) in a silicon shell (optical detector), with a germanium box "
+          "(germanium detector) and a thin lead plate (calorimeter) inside.\n\n"
+          "The built-in macro simulates 1000 decays of K-42 at rest in the liquid argon, with "
+          "optical physics on, the Track output scheme activated and optional output stored "
+          "(track ids, particle velocities, optical photon positions and primary particles). The "
+          "output tables are named after the detector volumes (stp/det1, stp/scint1, "
+          "stp/optdet1, stp/calo1, ...). The run takes a few seconds.\n\n"
+          "remage-example accepts the same options as remage, except -g. Macros given on the "
+          "command line replace the built-in macro. To change the geometry, write it and the "
+          "macro to a directory with --write-inputs and run them with remage:\n\n"
+          "  remage-example --write-inputs example/\n"
+          "  remage -g example/example.gdml -o output.lh5 -- example/example.mac"
       );
       app.remove_option(app.get_option("--gdml-files"));
       app.add_option(
