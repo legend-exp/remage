@@ -43,6 +43,11 @@ Give it a try, with [pixi](https://pixi.sh):
   <img src=".github/img/remage-pixi-showcase.png" alt="remage running in interactive mode through pixi" width="80%">
 </p>
 
+### Using remage with AI agents
+
+An agent skill teaches AI coding agents to run remage simulations, see the
+[installation instructions](https://remage.readthedocs.io/en/stable/manual/install.html#agent-skill-for-ai-coding-agents).
+
 ### Main features
 
 - Low entry barrier: Most simulations can be executed directly using the
