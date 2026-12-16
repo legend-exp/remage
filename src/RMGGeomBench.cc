@@ -530,9 +530,19 @@ void RMGGeomBench::GeneratePrimaries(G4Event* event) {
   // To make the code prettier, I'll just sample each
   // value uniformly, then squish whichever one is constant
 
-  double xtemp = G4UniformRand() * increment.x() + current_position.x();
-  double ytemp = G4UniformRand() * increment.y() + current_position.y();
-  double ztemp = G4UniformRand() * increment.z() + current_position.z();
+  // If the increment does not divide the sampling width, the last pixel along
+  // an axis sticks out of the sampling region (and possibly out of the world
+  // volume): only sample its part inside the region.
+  const auto upper = limit + sampling_width;
+  const auto width = G4ThreeVector(
+      std::min(increment.x(), upper.x() - current_position.x()),
+      std::min(increment.y(), upper.y() - current_position.y()),
+      std::min(increment.z(), upper.z() - current_position.z())
+  );
+
+  double xtemp = G4UniformRand() * width.x() + current_position.x();
+  double ytemp = G4UniformRand() * width.y() + current_position.y();
+  double ztemp = G4UniformRand() * width.z() + current_position.z();
 
   G4ThreeVector momentumdir(0., 0., 0.);
 
