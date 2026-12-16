@@ -1,0 +1,12 @@
+{
+  "name": "remage",
+  "description": "Agent skills for remage, the Geant4-based simulation framework for low-background physics experiments",
+  "owner": { "name": "remage developers" },
+  "plugins": [
+    {
+      "name": "remage",
+      "source": "./skills/remage",
+      "description": "Run remage simulations: install check, macro writing, pilot and full run, short output summary"
+    }
+  ]
+}

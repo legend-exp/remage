@@ -87,6 +87,24 @@ More information is available in {ref}`manual-containers`. If containers do not
 work for you, see the next section to learn how to build and install from source
 or from conda-forge.
 
+## Agent skill for AI coding agents
+
+The _remage_ repository provides an agent skill that teaches AI coding agents
+(Claude Code, Codex, Cursor, ...) to run _remage_ simulations: it checks or
+installs _remage_, writes the macro, runs a pilot and the full simulation, and
+summarizes the output. Install it in Claude Code with:
+
+```
+/plugin install remage --marketplace legend-exp/remage
+```
+
+or, for other agents, with the
+[skills CLI](https://github.com/vercel-labs/skills):
+
+```console
+$ npx skills add legend-exp/remage --skill remage
+```
+
 ## Building from source
 
 In preparation for the actual build, users are required to obtain some
