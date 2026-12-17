@@ -131,6 +131,7 @@ bool RMGLog::ShouldPrintWithLevel(RMGLog::LogLevel loglevel) {
 }
 
 // https://github.com/agauniyal/rang/blob/master/include/rang.hpp
+/// \cond this triggers a sphinx error or creates weird namespaces @<long number>
 namespace {
   bool stream_supports_colors(FILE* the_stream) {
     // check that we are on a tty
@@ -162,6 +163,7 @@ namespace {
     });
   }
 } // namespace
+/// \endcond
 
 bool RMGLog::SupportsColors(const std::ostream& os) {
 
