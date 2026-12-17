@@ -16,6 +16,7 @@ running.md
 geometry.md
 geombench.md
 physicslist.md
+fastfiber.md
 confinement.md
 generators.md
 input.md

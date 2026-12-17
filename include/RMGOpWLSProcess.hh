@@ -21,10 +21,20 @@
  * @brief A wrapper for the Geant4 optical wavelength shifting (WLS) process.
  *
  * This class extends @c G4WrapperProcess to customize the behavior of the standard
- * @c G4OpWLS process. It uses a material property @c RMG_WLSMEANNUMBERPHOTONS to control
- * the mean number of emitted photons and prevents the default Poissonian sampling by
- * replacing the original @c WLSMEANNUMBERPHOTONS property.
+ * @c G4OpWLS process. It provides two independent features:
+ *
+ * - <b>At most one emitted photon:</b> uses a material property @c RMG_WLSMEANNUMBERPHOTONS to
+ *   control the mean number of emitted photons and prevents the default Poissonian sampling by
+ *   replacing the original @c WLSMEANNUMBERPHOTONS property.
+ * - <b>Fast WLS fiber transport:</b> for WLS interactions in a material carrying the vector
+ *   property @c RMG_FASTFIB_ATTENUATION (efficiency vs. distance to the fiber end, the "energy"
+ *   axis holding the distance in internal length units), the transport of the shifted photon
+ *   along the straight fiber is not tracked. Instead, the photon is either killed or moved to
+ *   the fiber end face it was emitted towards, with its time delayed accordingly. The fiber axis
+ *   is the local z axis of the @c G4Box or @c G4Tubs solid the interaction happened in.
  */
+
+#include <set>
 
 #include "G4ParticleDefinition.hh"
 #include "G4Step.hh"
@@ -42,8 +52,16 @@ class RMGOpWLSProcess : public G4WrapperProcess {
      *
      * @param aNamePrefix Prefix for naming the process (default "RMG").
      * @param aType Process type (default @c fOptical).
+     * @param aLimitToOnePhoton enable the Bernoulli sampling of at most one emitted photon.
+     * @param aUseFastFiber enable the fast fiber transport for materials with
+     *        @c RMG_FASTFIB_ATTENUATION.
      */
-    explicit RMGOpWLSProcess(const G4String& aNamePrefix = "RMG", G4ProcessType aType = fOptical);
+    explicit RMGOpWLSProcess(
+        const G4String& aNamePrefix = "RMG",
+        G4ProcessType aType = fOptical,
+        bool aLimitToOnePhoton = true,
+        bool aUseFastFiber = true
+    );
 
     /**
      * @brief Virtual destructor.
@@ -58,7 +76,15 @@ class RMGOpWLSProcess : public G4WrapperProcess {
      * indicates that no secondary photon has been produced and the track is stopped, the result
      * is returned unchanged. Otherwise, the method samples a random number compared to the material
      * property @c RMG_WLSMEANNUMBERPHOTONS and, if the random value exceeds this mean, it kills the
-     * secondary photon by proposing a kill status. Finally, the modified particle change is returned.
+     * secondary photon by proposing a kill status (only if limiting to one photon is enabled).
+     *
+     * If the fast fiber transport is enabled and the material has @c RMG_FASTFIB_ATTENUATION,
+     * each surviving secondary is assigned to the fiber end (along local z) its direction points
+     * to. With the probability given by the attenuation vector at the distance to this end, it is
+     * moved just inside the end face (keeping the transverse position), its direction is set
+     * along the axis (optionally within a cone of half-angle @c RMG_FASTFIB_CONEANGLE), and its
+     * global time is delayed by distance/velocity, with velocity @c RMG_FASTFIB_VELOCITY or
+     * c/RINDEX. Otherwise the secondary is discarded.
      *
      * @param aTrack The current track.
      * @param aStep The current step.
@@ -74,10 +100,21 @@ class RMGOpWLSProcess : public G4WrapperProcess {
      * iterates through the global material table. For each material possessing the property
      * @c WLSMEANNUMBERPHOTONS, it replaces it with @c RMG_WLSMEANNUMBERPHOTONS to disable the
      * default Poissonian sampling. If a mean emission number greater than 1 is found, a warning is
-     * issued and that material is skipped.
+     * issued and that material is skipped. This replacement is only done if limiting to one photon
+     * is enabled. Materials with @c RMG_FASTFIB_ATTENUATION are validated.
      *
      * @param aParticleType The particle definition for which the physics table is built.
      */
     void BuildPhysicsTable(const G4ParticleDefinition& aParticleType) override;
+
+  private:
+
+    /** @brief Apply the fast fiber transport to one secondary. @return whether it survived. */
+    bool ApplyFastFiber(G4Track* aSecondary, const G4Step& aStep);
+
+    bool fLimitToOnePhoton = true;
+    bool fUseFastFiber = true;
+    /** materials (per thread) for which the out-of-range warning was already issued. */
+    std::set<const G4Material*> fWarnedOutOfRange;
 };
 #endif

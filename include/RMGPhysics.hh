@@ -141,6 +141,7 @@ class RMGPhysics : public G4VModularPhysicsList {
     ProdCutStore fProdCutsSensitive = {};
     bool fConstructOptical = false;
     bool fUseOpticalCustomWLS = true;
+    bool fUseOpticalFastFiber = true;
     bool fUseNeutronThermalScattering = false;
     bool fUseGrabmayrGammaCascades = false;
     bool fUseInnerBremsstrahlung = false;

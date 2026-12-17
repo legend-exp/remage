@@ -32,6 +32,7 @@ if [[ "$RMG_PYTHON_PKG_MANAGER" == "uv" ]]; then
     ln -fs "${INSTALL_VENV_DIR}/bin/remage" "${CMAKE_INSTALL_PREFIX}/bin/remage"
     ln -fs "${INSTALL_VENV_DIR}/bin/remage-geombench" "${CMAKE_INSTALL_PREFIX}/bin/remage-geombench"
     ln -fs "${INSTALL_VENV_DIR}/bin/remage-example" "${CMAKE_INSTALL_PREFIX}/bin/remage-example"
+    ln -fs "${INSTALL_VENV_DIR}/bin/remage-fastfiber" "${CMAKE_INSTALL_PREFIX}/bin/remage-fastfiber"
 
     # create and a user-installable wheel
     python -m uv build --wheel "${CMAKE_SOURCE_DIR}" -o "${CMAKE_INSTALL_PREFIX}/share"
