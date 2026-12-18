@@ -107,17 +107,6 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
      */
     [[nodiscard]] double GetBiasingFactor() const { return fBiasingFactor; }
 
-  private:
-
-    /**
-     * @brief Calculates the phi function for Inner Bremsstrahlung spectrum.
-     *
-     * @param W_prime Dimensionless electron energy before photon emission.
-     * @param omega Dimensionless photon energy.
-     * @return Value of the phi function.
-     */
-    double PhiFunction(double W_prime, double omega);
-
     /**
      * @brief Computes the Inner Bremsstrahlung spectrum for a given electron energy.
      * @details Fills @p log_omegas (grid of ln(omega), with omega the photon energy in units of
@@ -131,12 +120,33 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
      * @param cdf Output: cumulative (unnormalized) distribution over @p log_omegas.
      * @return Total IB probability (integral of the spectrum).
      */
-    double ComputeIBSpectrum(
+    static double ComputeIBSpectrum(
         double electron_energy,
         double gamma_cut,
         std::vector<double>& log_omegas,
         std::vector<double>& cdf
     );
+
+    /**
+     * @brief Upper bound of the emission probability computed by @c ComputeIBSpectrum.
+     * @details omega * Phi decreases with omega, so its limit at omega -> 0 times
+     * ln(omega_max / omega_min) bounds its integral.
+     *
+     * @param electron_energy Kinetic energy of the beta electron, above @p gamma_cut.
+     * @param gamma_cut Lowest photon energy (gamma production cut in energy units).
+     */
+    static double EmissionProbabilityBound(double electron_energy, double gamma_cut);
+
+  private:
+
+    /**
+     * @brief Calculates the phi function for Inner Bremsstrahlung spectrum.
+     *
+     * @param W_prime Dimensionless electron energy before photon emission.
+     * @param omega Dimensionless photon energy.
+     * @return Value of the phi function.
+     */
+    static double PhiFunction(double W_prime, double omega);
 
     /**
      * @brief Samples a photon energy from a precomputed Inner Bremsstrahlung spectrum.
