@@ -175,6 +175,7 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
 
     inline static bool fEnabled = true;
     inline static double fBiasingFactor = 1.0;
+    bool fWarnedProbabilityClamp = false;
 };
 
 #endif

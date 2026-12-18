@@ -123,13 +123,20 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
 
     // the biasing factor is user-settable and unbounded, so the scaled probability can exceed 1.
     if (ib_probability > 1.0) {
-      RMGLog::OutFormat(
-          RMGLog::warning,
-          "{}: IB probability {:.6f} exceeds 1 (biasing factor {:.3g}); clamping to 1",
-          GetProcessName(),
-          ib_probability,
-          fBiasingFactor
-      );
+      if (!fWarnedProbabilityClamp) {
+        RMGLog::OutFormat(
+            RMGLog::warning,
+            "{}: the IB probability of a {:.1f} keV beta electron times the biasing factor {:.3g} "
+            "is {:.3g}. It is set to 1, so the IB photon spectrum is no longer the true one "
+            "multiplied by the biasing factor. Use a smaller biasing factor. This warning is shown "
+            "only once per thread",
+            GetProcessName(),
+            electron_energy / CLHEP::keV,
+            fBiasingFactor,
+            ib_probability
+        );
+        fWarnedProbabilityClamp = true;
+      }
       ib_probability = 1.0;
     }
 
@@ -284,7 +291,11 @@ void RMGInnerBremsstrahlungProcess::DefineCommands() {
     );
 
     fMessenger->DeclareProperty("BiasingFactor", fBiasingFactor)
-        .SetGuidance("Sets a biasing factor for IB probability")
+        .SetGuidance("Multiply the IB emission probability by this factor")
+        .SetGuidance(
+            "The multiplied probability must stay below 1 for every beta electron, "
+            "otherwise it is set to 1 and the photon spectrum is distorted"
+        )
         .SetParameterName("factor", false)
         .SetStates(G4State_PreInit, G4State_Idle);
   });
