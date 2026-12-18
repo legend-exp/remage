@@ -363,7 +363,8 @@ void RMGPhysics::ConstructProcess() {
         auto rdm_process = proc_manager->GetProcess("Radioactivation");
 #endif
 
-        if (rdm_process) {
+        // if this ever happens, only wrap our process once.
+        if (rdm_process && !dynamic_cast<RMGInnerBremsstrahlungProcess*>(rdm_process)) {
           // The wrapper keeps the name of the radioactive decay process, so that macro commands,
           // filters and output that refer to it by name are not affected.
           auto ib_process = new RMGInnerBremsstrahlungProcess();
@@ -378,11 +379,7 @@ void RMGPhysics::ConstructProcess() {
           const auto ord_post_step = proc_manager->GetProcessOrdering(rdm_process, idxPostStep);
           proc_manager->RemoveProcess(rdm_process);
           proc_manager->AddProcess(ib_process, ord_at_rest, ord_along_step, ord_post_step);
-          RMGLog::OutFormat(
-              RMGLog::debug,
-              "Inner Bremsstrahlung added for ",
-              particle->GetParticleName()
-          );
+          RMGLog::Out(RMGLog::debug, "Inner Bremsstrahlung added for ", particle->GetParticleName());
         } else {
           RMGLog::Out(
               RMGLog::debug,
