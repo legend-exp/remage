@@ -80,7 +80,7 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
     const G4Track& parent_track
 ) {
 
-  std::vector<double> omegas, cdf;
+  std::vector<double> log_omegas, cdf;
 
   // Snapshot the count before appending secondaries below.
   const int num_secondaries = particle_change->GetNumberOfSecondaries();
@@ -108,7 +108,7 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
 
     // Compute the IB spectrum once and reuse it for both the emission probability and the
     // photon-energy sampling.
-    auto ib_probability = ComputeIBSpectrum(electron_energy, omegas, cdf) * fBiasingFactor;
+    auto ib_probability = ComputeIBSpectrum(electron_energy, log_omegas, cdf) * fBiasingFactor;
 
     // the biasing factor is user-settable and unbounded, so the scaled probability can exceed 1.
     if (ib_probability > 1.0) {
@@ -134,11 +134,11 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
     if (G4UniformRand() >= ib_probability) continue;
 
     // Sample photon energy from IB spectrum
-    auto gamma_energy = SamplePhotonEnergy(omegas, cdf);
+    auto gamma_energy = SamplePhotonEnergy(log_omegas, cdf);
 
     // The IB photon carries away part of the beta's energy, so it must be taken from the electron
-    // rather than created from nothing. The spectrum is bounded below the electron kinetic energy
-    // (see ComputeIBSpectrum's max_omega margin), but guard against edge cases regardless.
+    // rather than created from nothing. The spectrum ends at the electron kinetic energy, guard
+    // against rounding at the endpoint.
     if (gamma_energy >= electron_energy) continue;
 
     // Give the photon a random direction and rebalance the electron kinematics so that both energy
@@ -197,61 +197,56 @@ double RMGInnerBremsstrahlungProcess::PhiFunction(double W_prime, double omega) 
 
 double RMGInnerBremsstrahlungProcess::ComputeIBSpectrum(
     double electron_energy,
-    std::vector<double>& omegas,
+    std::vector<double>& log_omegas,
     std::vector<double>& cdf
 ) {
-  omegas.clear();
+  log_omegas.clear();
   cdf.clear();
 
-  // Convert electron energy to dimensionless units
-  double W_prime = (electron_energy / CLHEP::electron_mass_c2) + 1.0;
-  if (W_prime <= 1.0) return 0.0;
+  // photon energies in units of the electron mass, from the lower limit to the full kinetic energy
+  const double omega_min = 0.01;
+  const double omega_max = electron_energy / CLHEP::electron_mass_c2;
+  if (omega_max <= omega_min) return 0.0;
 
-  // Integration parameters
+  const double W_prime = omega_max + 1.0;
+
+  // Phi behaves like 1/omega at low omega, so omega * Phi is integrated over a grid equally spaced
+  // in ln(omega). cdf[i] holds the integral up to log_omegas[i], and cdf.back() the total
+  // emission probability.
   const int num_points = 100;
-  double max_omega = W_prime - 1.0 - 0.01; // Leave some margin
-  if (max_omega <= 0.01) return 0.0;
+  const double log_min = std::log(omega_min);
+  const double delta = (std::log(omega_max) - log_min) / (num_points - 1);
 
-  double delta_omega = max_omega / num_points;
-
-  omegas.reserve(num_points);
+  log_omegas.reserve(num_points);
   cdf.reserve(num_points);
 
-  // Cumulative trapezoidal integral of the spectrum. cdf[i] holds the integral up to omegas[i],
-  // so cdf.back() is the total emission probability, and the same array is directly usable for
-  // inverse-CDF sampling in SamplePhotonEnergy().
   double total = 0.0;
-  double prev_phi = 0.0;
+  double prev = 0.0;
   for (int i = 0; i < num_points; i++) {
-    double omega = 0.01 + (i * delta_omega);
-    double phi = PhiFunction(W_prime, omega);
-    if (i > 0) total += 0.5 * (prev_phi + phi) * delta_omega;
-    omegas.push_back(omega);
+    double log_omega = log_min + (i * delta);
+    double omega = std::exp(log_omega);
+    double f = omega * PhiFunction(W_prime, omega);
+    if (i > 0) total += 0.5 * (prev + f) * delta;
+    log_omegas.push_back(log_omega);
     cdf.push_back(total);
-    prev_phi = phi;
+    prev = f;
   }
 
   return total;
 }
 
 double RMGInnerBremsstrahlungProcess::SamplePhotonEnergy(
-    const std::vector<double>& omegas,
+    const std::vector<double>& log_omegas,
     const std::vector<double>& cdf
 ) {
-  double total = cdf.empty() ? 0.0 : cdf.back();
-  if (total <= 0.0) return 0.01 * CLHEP::electron_mass_c2; // Fallback
+  // find the interval of the cumulative integral that contains the random value, then interpolate
+  // linearly in ln(omega) inside it
+  const double target = G4UniformRand() * cdf.back();
+  const auto i = std::lower_bound(cdf.begin() + 1, cdf.end(), target) - cdf.begin();
+  const double frac = cdf[i] > cdf[i - 1] ? (target - cdf[i - 1]) / (cdf[i] - cdf[i - 1]) : 0.0;
 
-  // Sample from the (normalized) CDF
-  double r = G4UniformRand();
-  for (size_t i = 0; i < cdf.size(); i++) {
-    if (r <= cdf[i] / total) {
-      // Convert back to energy
-      return omegas[i] * CLHEP::electron_mass_c2;
-    }
-  }
-
-  // Fallback to the last value
-  return omegas.back() * CLHEP::electron_mass_c2;
+  return std::exp(log_omegas[i - 1] + (frac * (log_omegas[i] - log_omegas[i - 1]))) *
+         CLHEP::electron_mass_c2;
 }
 
 void RMGInnerBremsstrahlungProcess::DefineCommands() {

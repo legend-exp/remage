@@ -120,29 +120,30 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
 
     /**
      * @brief Computes the Inner Bremsstrahlung spectrum for a given electron energy.
-     * @details Fills @p omegas (dimensionless photon-energy grid) and @p cdf (cumulative
-     * trapezoidal integral of the spectrum up to each grid point). The same arrays are reused for
-     * photon-energy sampling, so the spectrum is integrated only once per emission.
+     * @details Fills @p log_omegas (grid of ln(omega), with omega the photon energy in units of
+     * the electron mass) and @p cdf (cumulative integral of the spectrum up to each grid point).
+     * The same arrays are reused for photon-energy sampling, so the spectrum is integrated only
+     * once per emission.
      *
      * @param electron_energy Kinetic energy of the beta electron.
-     * @param omegas Output: dimensionless photon-energy grid.
-     * @param cdf Output: cumulative (unnormalized) distribution over @p omegas.
+     * @param log_omegas Output: grid of ln(omega).
+     * @param cdf Output: cumulative (unnormalized) distribution over @p log_omegas.
      * @return Total IB probability (integral of the spectrum).
      */
     double ComputeIBSpectrum(
         double electron_energy,
-        std::vector<double>& omegas,
+        std::vector<double>& log_omegas,
         std::vector<double>& cdf
     );
 
     /**
      * @brief Samples a photon energy from a precomputed Inner Bremsstrahlung spectrum.
      *
-     * @param omegas Dimensionless photon-energy grid, as filled by @c ComputeIBSpectrum.
-     * @param cdf Cumulative distribution over @p omegas.
+     * @param log_omegas Grid of ln(omega), as filled by @c ComputeIBSpectrum.
+     * @param cdf Cumulative distribution over @p log_omegas.
      * @return Sampled IB photon energy.
      */
-    double SamplePhotonEnergy(const std::vector<double>& omegas, const std::vector<double>& cdf);
+    double SamplePhotonEnergy(const std::vector<double>& log_omegas, const std::vector<double>& cdf);
 
     /**
      * @brief Generates IB photons for beta electrons in the decay secondaries.
