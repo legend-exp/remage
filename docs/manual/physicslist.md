@@ -236,12 +236,20 @@ directly from the nucleus during the decay process itself.
 The IB photon energy spectrum is continuous, extending from zero up to the
 Q-value of the decay. For Ar-39 (Q = 565 keV), the IB photons are typically soft
 (low energy), with most photons below 0.5 MeV. The spectrum is calculated based
-on [^innerbremsstrahlung].
+on [^innerbremsstrahlung]. The gamma production cuts are respected (see
+{ref}`manual-physicslist-cuts`).
 
 The inner bremsstrahlung process is disabled by default in _remage_. To activate
 it, please use the command
 <project:../rmg-commands.md#rmgprocessesenableinnerbremsstrahlung> before
 `/run/initialize`.
+
+:::{warning}
+
+Inner bremsstrahlung is not supported in the biased radioactive decay mode
+(`/process/had/rdm/analogueMC false`).
+
+:::
 
 ## Production cuts and step limits
 
