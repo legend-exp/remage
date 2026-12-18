@@ -20,9 +20,11 @@
 #include <mutex>
 #include <vector>
 
+#include "G4AntiNeutrinoE.hh"
 #include "G4DynamicParticle.hh"
 #include "G4Electron.hh"
 #include "G4Gamma.hh"
+#include "G4NeutrinoE.hh"
 #include "G4PhysicalConstants.hh"
 #include "G4Positron.hh"
 #include "G4RandomDirection.hh"
@@ -83,11 +85,23 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
   // Snapshot the count before appending secondaries below.
   const int num_secondaries = particle_change->GetNumberOfSecondaries();
 
-  // Loop through all secondaries to find beta electrons
+  // Beta electrons (positrons) come with an electron antineutrino (neutrino), conversion and
+  // Auger electrons do not.
+  bool has_anti_nu_e = false;
+  bool has_nu_e = false;
+  for (int i = 0; i < num_secondaries; i++) {
+    auto def = particle_change->GetSecondary(i)->GetDefinition();
+    if (def == G4AntiNeutrinoE::Definition()) has_anti_nu_e = true;
+    if (def == G4NeutrinoE::Definition()) has_nu_e = true;
+  }
+
   for (int i = 0; i < num_secondaries; i++) {
     auto secondary_track = particle_change->GetSecondary(i);
+    auto def = secondary_track->GetDefinition();
 
-    if (!IsBetaElectron(secondary_track)) continue;
+    bool is_beta = (def == G4Electron::Definition() && has_anti_nu_e) ||
+                   (def == G4Positron::Definition() && has_nu_e);
+    if (!is_beta) continue;
 
     auto electron_energy = secondary_track->GetKineticEnergy();
     if (electron_energy < 0.0 * CLHEP::keV) continue;
@@ -162,14 +176,6 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
         electron_energy / CLHEP::keV
     );
   }
-}
-
-bool RMGInnerBremsstrahlungProcess::IsBetaElectron(G4Track* track) {
-  // Check if this secondary is an electron or positron (beta particles)
-  return (
-      track->GetDefinition() == G4Electron::Definition() ||
-      track->GetDefinition() == G4Positron::Definition()
-  );
 }
 
 double RMGInnerBremsstrahlungProcess::PhiFunction(double W_prime, double omega) {

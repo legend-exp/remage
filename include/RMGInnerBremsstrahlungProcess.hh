@@ -155,14 +155,6 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
         const G4Track& parent_track
     );
 
-    /**
-     * @brief Checks if a secondary track is a beta electron from decay.
-     *
-     * @param track Secondary track to check.
-     * @return True if it's a beta electron, false otherwise.
-     */
-    bool IsBetaElectron(G4Track* track);
-
     // messenger stuff. Static so that only one messenger is registered at the shared command path,
     // regardless of how many per-isotope process instances are constructed.
     inline static std::unique_ptr<G4GenericMessenger> fMessenger = nullptr;
