@@ -30,6 +30,10 @@ add_test(NAME processes/innerbrem-conservation COMMAND ${PYTHONPATH} -m pytest -
                                                        innerbrem_conservation.py)
 set_tests_properties(processes/innerbrem-conservation PROPERTIES LABELS extra)
 
+add_test(NAME processes/innerbrem-process-name COMMAND ${PYTHONPATH} -m pytest -s -vvv
+                                                       innerbrem_process_name.py)
+set_tests_properties(processes/innerbrem-process-name PROPERTIES LABELS extra)
+
 # the faster inner bremsstrahlung sampling relies on an upper bound of the emission probability
 add_executable(test-innerbrem-bound EXCLUDE_FROM_ALL test-innerbrem-bound.cc)
 target_link_libraries(test-innerbrem-bound PUBLIC remage)
