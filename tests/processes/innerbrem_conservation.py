@@ -27,7 +27,7 @@ def create_geometry():
     return reg
 
 
-def _get_macro(enable_ib, n_events=300) -> str:
+def _get_macro(enable_ib, n_events=300, ion="18 39 0") -> str:
     # A biasing factor this large drives the IB probability above 1 for every
     # beta: *every* decay emits an IB photon
     ib = (
@@ -48,7 +48,7 @@ def _get_macro(enable_ib, n_events=300) -> str:
 /RMG/Generator/Confinement/Physical/AddVolume lar
 /RMG/Generator/Select GPS
 /gps/particle ion
-/gps/ion 18 39 0
+/gps/ion {ion}
 /gps/energy 0 keV
 /gps/ang/type iso
 /run/beamOn {n_events}
@@ -168,3 +168,55 @@ def test_momentum_imbalance_is_negligible(with_ib, without_ib):
     residual = np.linalg.norm(with_ib[1], axis=-1)
     recoil = residual**2 / (2 * M_K39)
     assert recoil.max() < 1e-4  # MeV, i.e. below 100 eV and six orders under Q
+
+
+def test_no_ib_from_conversion_electrons(tmp_path):
+    """Cs137 beta decays mostly to Ba137m. Ba137m emits either the 661.7 keV gamma or
+    a conversion electron, followed by X-rays and Auger electrons. Only the beta
+    electron may radiate.
+    """
+    gdml = tmp_path / "geometry.gdml"
+    writer = pg.gdml.Writer()
+    writer.addDetector(create_geometry())
+    writer.write(str(gdml))
+
+    out = tmp_path / "tracks.lh5"
+    remage_run(
+        macros=_get_macro(True, n_events=2000, ion="55 137 0"),
+        gdml_files=str(gdml),
+        output=str(out),
+        overwrite_output=True,
+    )
+
+    tracks = lh5.read_as("tracks", str(out), "ak")
+    evtid, trackid, parent, pid, ekin = (
+        ak.to_numpy(tracks[c])
+        for c in ("evtid", "trackid", "parent_trackid", "particle", "ekin")
+    )
+
+    def _daughters(is_mother):
+        mothers = set(zip(evtid[is_mother], trackid[is_mother], strict=True))
+        keys = list(zip(evtid, parent, strict=True))
+        return np.fromiter((k in mothers for k in keys), bool, len(keys)), keys
+
+    # the Cs137 beta electrons still emit IB photons
+    is_cs137 = pid == 1000551370
+    from_cs137, _ = _daughters(is_cs137)
+    assert len(set(evtid[from_cs137 & (pid == 22)])) > 0.9 * is_cs137.sum()
+
+    # Ba137 in an excited state (last PDG digit is the isomer level)
+    is_ba137m = (pid // 10 == 100056137) & (pid % 10 != 0)
+    from_ba137m, keys = _daughters(is_ba137m)
+
+    # decays with a conversion electron emit photons only from atomic relaxation,
+    # whose total energy is at most the Ba K-shell binding energy
+    ic_decays = {
+        k for k, m, p in zip(keys, from_ba137m, pid, strict=True) if m and p == 11
+    }
+    assert len(ic_decays) > 50
+
+    e_gamma = {}
+    for k, m, p, e in zip(keys, from_ba137m, pid, ekin, strict=True):
+        if m and p == 22 and k in ic_decays:
+            e_gamma[k] = e_gamma.get(k, 0) + e
+    assert max(e_gamma.values(), default=0) < 0.0375  # MeV
