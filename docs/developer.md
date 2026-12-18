@@ -292,9 +292,9 @@ When contributing to the project, make sure to implement the following:
 - General guides, comprehensive tutorials or other high-level documentation
   (e.g. referring to how separate parts of the code interact between each other)
   must be provided as separate pages in `docs/` and linked in the table of
-  contents. These documentation source files must formatted in reStructuredText
-  (reST). A reference format specification is available on the
-  [Sphinx reST usage guide](https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html).
+  contents. These documentation source files are written in Markdown, parsed by
+  [MyST](https://myst-parser.readthedocs.io/en/latest/syntax/typography.html),
+  which also supports Sphinx directives and roles.
 
 To generate documentation locally, run
 
