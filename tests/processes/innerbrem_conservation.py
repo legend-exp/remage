@@ -27,12 +27,13 @@ def create_geometry():
     return reg
 
 
-def _get_macro(enable_ib, n_events=300, ion="18 39 0", bias=1e6) -> str:
+def _get_macro(enable_ib, n_events=300, ion="18 39 0", bias=1e6, cut="0.1 mm") -> str:
     # The default biasing factor drives the IB probability above 1 for every
     # beta: *every* decay emits an IB photon
     ib = (
         f"""
 /RMG/Processes/EnableInnerBremsstrahlung true
+/RMG/Processes/DefaultProductionCut {cut}
 /run/initialize
 /RMG/Processes/InnerBremsstrahlung/BiasingFactor {bias}
 """
@@ -240,7 +241,9 @@ def test_photon_spectrum(tmp_path):
     bias = 10
     out = tmp_path / "tracks.lh5"
     remage_run(
-        macros=_get_macro(True, n_events=10000, ion="19 42 0", bias=bias),
+        # the gamma production cut of 1 nm sets the lowest photon energy to the lower
+        # edge of the production cut energy range in remage, 250 eV
+        macros=_get_macro(True, n_events=10000, ion="19 42 0", bias=bias, cut="1 nm"),
         gdml_files=str(gdml),
         output=str(out),
         overwrite_output=True,
@@ -271,8 +274,8 @@ def test_photon_spectrum(tmp_path):
     t_beta = t_beta[t_beta > 0]
 
     # expected cumulative number of photons on a fine grid in ln(omega), from the
-    # lowest photon energy used by remage
-    log_omega = np.linspace(np.log(0.01), np.log(t_beta.max()), 4001)
+    # gamma production cut
+    log_omega = np.linspace(np.log(250e-6 / m_e), np.log(t_beta.max()), 4001)
     expected = np.zeros_like(log_omega)
     for chunk in np.array_split(t_beta, len(t_beta) // 500 + 1):
         f = np.exp(log_omega) * _phi(chunk[:, None] + 1, np.exp(log_omega))

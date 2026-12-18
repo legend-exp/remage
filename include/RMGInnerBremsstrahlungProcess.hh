@@ -126,12 +126,14 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
      * once per emission.
      *
      * @param electron_energy Kinetic energy of the beta electron.
+     * @param gamma_cut Lowest photon energy (gamma production cut in energy units).
      * @param log_omegas Output: grid of ln(omega).
      * @param cdf Output: cumulative (unnormalized) distribution over @p log_omegas.
      * @return Total IB probability (integral of the spectrum).
      */
     double ComputeIBSpectrum(
         double electron_energy,
+        double gamma_cut,
         std::vector<double>& log_omegas,
         std::vector<double>& cdf
     );

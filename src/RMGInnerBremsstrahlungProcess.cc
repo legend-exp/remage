@@ -27,6 +27,7 @@
 #include "G4NeutrinoE.hh"
 #include "G4PhysicalConstants.hh"
 #include "G4Positron.hh"
+#include "G4ProductionCutsTable.hh"
 #include "G4RandomDirection.hh"
 #include "G4Step.hh"
 #include "G4Track.hh"
@@ -82,6 +83,10 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
 
   std::vector<double> log_omegas, cdf;
 
+  // photons below the gamma production cut of the material where the decay happens are not emitted
+  const auto cuts = G4ProductionCutsTable::GetProductionCutsTable()->GetEnergyCutsVector(idxG4GammaCut);
+  const double gamma_cut = cuts->at(parent_track.GetMaterialCutsCouple()->GetIndex());
+
   // Snapshot the count before appending secondaries below.
   const int num_secondaries = particle_change->GetNumberOfSecondaries();
 
@@ -108,7 +113,8 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
 
     // Compute the IB spectrum once and reuse it for both the emission probability and the
     // photon-energy sampling.
-    auto ib_probability = ComputeIBSpectrum(electron_energy, log_omegas, cdf) * fBiasingFactor;
+    auto ib_probability = ComputeIBSpectrum(electron_energy, gamma_cut, log_omegas, cdf) *
+                          fBiasingFactor;
 
     // the biasing factor is user-settable and unbounded, so the scaled probability can exceed 1.
     if (ib_probability > 1.0) {
@@ -197,14 +203,15 @@ double RMGInnerBremsstrahlungProcess::PhiFunction(double W_prime, double omega) 
 
 double RMGInnerBremsstrahlungProcess::ComputeIBSpectrum(
     double electron_energy,
+    double gamma_cut,
     std::vector<double>& log_omegas,
     std::vector<double>& cdf
 ) {
   log_omegas.clear();
   cdf.clear();
 
-  // photon energies in units of the electron mass, from the lower limit to the full kinetic energy
-  const double omega_min = 0.01;
+  // photon energies in units of the electron mass, from the gamma cut to the full kinetic energy
+  const double omega_min = gamma_cut / CLHEP::electron_mass_c2;
   const double omega_max = electron_energy / CLHEP::electron_mass_c2;
   if (omega_max <= omega_min) return 0.0;
 
