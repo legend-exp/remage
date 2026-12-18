@@ -109,7 +109,18 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
     if (!is_beta) continue;
 
     auto electron_energy = secondary_track->GetKineticEnergy();
-    if (electron_energy < 0.0 * CLHEP::keV) continue;
+    if (electron_energy <= gamma_cut) continue;
+
+    // omega * Phi decreases with omega, so its limit at omega -> 0 times ln(omega_max / omega_min)
+    // is an upper bound of the emission probability. It is cheap to compute, and the spectrum is
+    // integrated only for the few electrons whose random number falls below it.
+    const double W_prime = (electron_energy / CLHEP::electron_mass_c2) + 1.0;
+    const double p_prime = std::sqrt((W_prime * W_prime) - 1.0);
+    const double bound = CLHEP::fine_structure_const / CLHEP::pi *
+                         ((2.0 * W_prime / p_prime * std::log(W_prime + p_prime)) - 2.0) *
+                         std::log(electron_energy / gamma_cut);
+    const double rand = G4UniformRand();
+    if (rand >= bound * fBiasingFactor) continue;
 
     // Compute the IB spectrum once and reuse it for both the emission probability and the
     // photon-energy sampling.
@@ -137,7 +148,7 @@ void RMGInnerBremsstrahlungProcess::GenerateInnerBremsstrahlungForSecondaries(
     );
 
     // Sample whether IB occurs
-    if (G4UniformRand() >= ib_probability) continue;
+    if (rand >= ib_probability) continue;
 
     // Sample photon energy from IB spectrum
     auto gamma_energy = SamplePhotonEnergy(log_omegas, cdf);
