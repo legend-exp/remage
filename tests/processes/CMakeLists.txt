@@ -29,3 +29,15 @@ set_tests_properties(processes/selective-ekin-min PROPERTIES LABELS extra)
 add_test(NAME processes/innerbrem-conservation COMMAND ${PYTHONPATH} -m pytest -s -vvv
                                                        innerbrem_conservation.py)
 set_tests_properties(processes/innerbrem-conservation PROPERTIES LABELS extra)
+
+# the faster inner bremsstrahlung sampling relies on an upper bound of the emission probability
+add_executable(test-innerbrem-bound EXCLUDE_FROM_ALL test-innerbrem-bound.cc)
+target_link_libraries(test-innerbrem-bound PUBLIC remage)
+add_test(NAME processes/build-test-innerbrem-bound
+         COMMAND "${CMAKE_COMMAND}" --build "${CMAKE_BINARY_DIR}" --config "$<CONFIG>" --target
+                 test-innerbrem-bound)
+set_tests_properties(processes/build-test-innerbrem-bound PROPERTIES FIXTURES_SETUP
+                                                                     innerbrem-bound-fixture)
+add_test(NAME processes/innerbrem-bound COMMAND test-innerbrem-bound)
+set_tests_properties(processes/innerbrem-bound PROPERTIES FIXTURES_REQUIRED
+                                                          innerbrem-bound-fixture)
