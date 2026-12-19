@@ -24,6 +24,7 @@ ENERGY_LOSS = TextDB("./misc/")["energy_loss"]
 DENSITIES = TextDB("./misc/")["densities"]
 
 macro = """
+/RMG/Geometry/GDMLDisableOverlapCheck
 /RMG/Processes/HadronicPhysics {had_physics}
 /RMG/Processes/LowEnergyEMPhysics {em_physics}
 /RMG/Output/ActivateOutputScheme Track

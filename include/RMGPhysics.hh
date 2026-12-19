@@ -139,6 +139,7 @@ class RMGPhysics : public G4VModularPhysicsList {
 
     ProdCutStore fProdCuts = {};
     ProdCutStore fProdCutsSensitive = {};
+    bool fFixDeexcitationIC = true;
     bool fConstructOptical = false;
     bool fUseOpticalCustomWLS = true;
     bool fUseNeutronThermalScattering = false;

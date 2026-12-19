@@ -39,6 +39,7 @@ set(PROJECT_PUBLIC_HEADERS
     ${_root}/include/RMGPrimaryTransformer.hh
     ${_root}/include/RMGOutputManager.hh
     ${_root}/include/RMGOutputTools.hh
+    ${_root}/include/RMGPhotonEvaporation.hh
     ${_root}/include/RMGPhysics.hh
     ${_root}/include/RMGRunAction.hh
     ${_root}/include/RMGRun.hh
@@ -96,6 +97,7 @@ set(PROJECT_SOURCES
     ${_root}/src/RMGParticleFilterScheme.cc
     ${_root}/src/RMGOutputManager.cc
     ${_root}/src/RMGOutputTools.cc
+    ${_root}/src/RMGPhotonEvaporation.cc
     ${_root}/src/RMGPhysics.cc
     ${_root}/src/RMGRunAction.cc
     ${_root}/src/RMGScintillatorDetector.cc
