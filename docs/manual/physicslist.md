@@ -244,14 +244,6 @@ it, please use the command
 <project:../rmg-commands.md#rmgprocessesenableinnerbremsstrahlung> before
 `/run/initialize`.
 
-IB photons are rare (for Ar-39, about 4 per 1000 decays at the default
-production cut). The emission probability can be multiplied by a factor with
-<project:../rmg-commands.md#rmgprocessesinnerbremsstrahlungbiasingfactor>. The
-output is not weighted: divide the IB photon rates by this factor. The
-multiplied probability must stay below 1 for every beta electron, otherwise it
-is set to 1, the photon spectrum is distorted and _remage_ warns. For Ar-39 in
-liquid argon at the default production cut, factors up to 60 are safe.
-
 :::{warning}
 
 Inner bremsstrahlung is not supported in the biased radioactive decay mode
