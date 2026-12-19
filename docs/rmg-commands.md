@@ -1656,6 +1656,7 @@ Commands for controlling the simulation output
 * `NtupleUseVolumeName` – Use the sensitive volume name to name output ntuples.
 * `ActivateOutputScheme` – Activates the output scheme that had been registered under the given name.
 * `NtupleDirectory` – Change the default output directory/group for ntuples in output files.
+* `CompressionLevel` – Set output file compression level.
 
 ### `/RMG/Output/FileName`
 
@@ -1707,6 +1708,15 @@ This setting is not respected by all output formats.
 
 * **Parameter** – `nt_directory`
   * **Parameter type** – `s`
+  * **Omittable** – `False`
+* **Allowed states** – `PreInit Idle`
+
+### `/RMG/Output/CompressionLevel`
+
+Set output file compression level.
+
+* **Parameter** – `level`
+  * **Parameter type** – `i`
   * **Omittable** – `False`
 * **Allowed states** – `PreInit Idle`
 

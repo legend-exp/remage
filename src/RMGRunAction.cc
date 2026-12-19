@@ -72,6 +72,10 @@ void RMGRunAction::SetupAnalysisManager() {
   RMGLog::Out(RMGLog::debug, "Setting up analysis manager");
 
   auto ana_man = G4AnalysisManager::Instance();
+  int compression_level = rmg_man->GetOutputCompressionLevel();
+  if (const char* level = std::getenv("RMG_OUTPUT_COMPRESSION_LEVEL"))
+    compression_level = std::atoi(level);
+  if (compression_level > -1) ana_man->SetCompressionLevel(compression_level);
 
   // otherwise the ntuples get placed in /default_ntuples (at least with HDF5 output)
   ana_man->SetNtupleDirectoryName(rmg_man->GetOutputNtupleDirectory());

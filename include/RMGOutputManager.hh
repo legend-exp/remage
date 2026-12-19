@@ -110,6 +110,8 @@ class RMGOutputManager {
      * @return true if volume names are used.
      */
     [[nodiscard]] bool GetOutputNtupleUseVolumeName() const { return fOutputNtupleUseVolumeName; }
+    /** @brief Gets the user-configured output compression level. */
+    int GetOutputCompressionLevel() { return fOutputCompression; }
 
     /**
      * @brief Retrieves the set of registered ntuple detector identifiers.
@@ -162,6 +164,11 @@ class RMGOutputManager {
      * @param name The group name.
      */
     void SetOutputGroup(std::string name) { fOutputGroup = name; }
+    /**
+     * @brief Set the compression level for output files.
+     * @param the new level, or -1 to use the default settings
+     */
+    void SetOutputCompressionLevel(int level) { fOutputCompression = level; }
 
     /**
      * @brief Registers an alreaday created ntuple for a given detector.
@@ -239,6 +246,7 @@ class RMGOutputManager {
     bool fOutputNtupleUseVolumeName = false;
     std::string fOutputNtupleDirectory = "stp";
     std::string fOutputGroup;
+    int fOutputCompression = -1;
 
     /** @brief Mapping of detector UIDs assigned by remage to the Geant4 ntuple
      * IDs and the ntuple names (written to disk).
