@@ -34,14 +34,10 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
 
     /**
      * @brief Constructs a new RMG Inner Bremsstrahlung wrapper process.
-     *
-     * @param aNamePrefix Prefix for naming the process (default "RMG_IB").
-     * @param aType Process type (default @c fDecay).
+     * @details The wrapper takes the name and type of the process registered with
+     * @c RegisterProcess.
      */
-    explicit RMGInnerBremsstrahlungProcess(
-        const G4String& aNamePrefix = "RMG_IB",
-        G4ProcessType aType = fDecay
-    );
+    RMGInnerBremsstrahlungProcess();
 
     /**
      * @brief Virtual destructor.

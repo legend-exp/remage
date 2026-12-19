@@ -36,11 +36,7 @@
 
 #include "RMGLog.hh"
 
-RMGInnerBremsstrahlungProcess::RMGInnerBremsstrahlungProcess(
-    const G4String& aNamePrefix,
-    G4ProcessType aType
-)
-    : G4WrapperProcess(aNamePrefix, aType) {
+RMGInnerBremsstrahlungProcess::RMGInnerBremsstrahlungProcess() : G4WrapperProcess("") {
   this->DefineCommands();
 }
 
