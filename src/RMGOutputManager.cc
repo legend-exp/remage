@@ -124,6 +124,11 @@ void RMGOutputManager::DefineCommands() {
       .SetGuidance("note: This setting is not respected by all output formats.")
       .SetParameterName("nt_directory", false)
       .SetStates(G4State_PreInit, G4State_Idle);
+
+  fOutputMessenger->DeclareMethod("CompressionLevel", &RMGOutputManager::SetOutputCompressionLevel)
+      .SetGuidance("Set output file compression level.")
+      .SetParameterName("level", false)
+      .SetStates(G4State_PreInit);
 }
 
 // vim: tabstop=2 shiftwidth=2 expandtab
