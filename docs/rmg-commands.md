@@ -431,11 +431,13 @@ Commands for controlling the inner bremsstrahlung process. Available after /run/
 
 **Commands:**
 
-* `BiasingFactor` – Sets a biasing factor for IB probability
+* `BiasingFactor` – Multiply the IB emission probability by this factor
 
 ### `/RMG/Processes/InnerBremsstrahlung/BiasingFactor`
 
-Sets a biasing factor for IB probability
+Multiply the IB emission probability by this factor
+
+The multiplied probability must stay below 1 for every beta electron, otherwise it is set to 1 and the photon spectrum is distorted
 
 * **Parameter** – `factor`
   * **Parameter type** – `d`
