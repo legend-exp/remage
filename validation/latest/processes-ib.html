@@ -7,7 +7,7 @@
         <link rel="prefetch" href="_static/remage-logo.png" as="image">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Internal Bremsstrahlung in Ar-39 decay - remage 1.2.3.dev40+ge2ae407de validation suite</title>
+        <title>Inner bremsstrahlung in Ar-39 decay - remage 1.2.3.dev44+g21ffe1ef3 validation suite</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -165,7 +165,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">remage 1.2.3.dev40+ge2ae407de validation suite</div></a>
+      <a href="index.html"><div class="brand">remage 1.2.3.dev44+g21ffe1ef3 validation suite</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -189,7 +189,7 @@
     <img class="sidebar-logo" src="_static/remage-logo.png" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">remage 1.2.3.dev40+ge2ae407de validation suite</span>
+  <span class="sidebar-brand-text">remage 1.2.3.dev44+g21ffe1ef3 validation suite</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -209,7 +209,7 @@
 <li class="toctree-l1"><a class="reference internal" href="neutrons.html">Neutron transport and capture spectrum</a></li>
 <li class="toctree-l1"><a class="reference internal" href="observables-ge.html">HPGe tracking and observables</a></li>
 <li class="toctree-l1"><a class="reference internal" href="processes.html">Physics lists</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Internal Bremsstrahlung in Ar-39 decay</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Inner bremsstrahlung in Ar-39 decay</a></li>
 <li class="toctree-l1"><a class="reference internal" href="muon_physics.html">Muon physics validation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gammacorr.html">Gamma correlations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="optics.html">Optical physics</a></li>
@@ -261,89 +261,69 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section class="tex2jax_ignore mathjax_ignore" id="internal-bremsstrahlung-in-ar-39-decay">
-<h1>Internal Bremsstrahlung in Ar-39 decay<a class="headerlink" href="#internal-bremsstrahlung-in-ar-39-decay" title="Link to this heading">¶</a></h1>
-<p>This section validates the simulation of Internal Bremsstrahlung (IB) radiation
-in beta decay processes, specifically for Ar-39 which is a relevant background
-source in liquid argon-based rare event searches.</p>
+          <section class="tex2jax_ignore mathjax_ignore" id="inner-bremsstrahlung-in-ar-39-decay">
+<h1>Inner bremsstrahlung in Ar-39 decay<a class="headerlink" href="#inner-bremsstrahlung-in-ar-39-decay" title="Link to this heading">¶</a></h1>
+<p>This section validates the simulation of inner bremsstrahlung (IB), the photon
+emission that accompanies beta decay, for Ar-39. Ar-39 is a relevant background
+source in rare-event searches based on liquid argon.</p>
 <section id="validation-test">
 <h2>Validation test<a class="headerlink" href="#validation-test" title="Link to this heading">¶</a></h2>
-<p>We simulate Ar-39 decays in a liquid argon environment with an HPGe detector and
-compare simulations with and without IB enabled in Geant4. This allows us to
-quantify the impact of IB on detector observables.</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>In these plots, the probability to generate inner bremsstrahlung has been biased
-by a factor of 10 to make effects better visible even with a lower number of
-simulated events.</p>
-</div>
-<section id="ib-gamma-vertex-energy-spectrum">
-<h3>IB gamma vertex energy spectrum<a class="headerlink" href="#ib-gamma-vertex-energy-spectrum" title="Link to this heading">¶</a></h3>
-<p>First, we extract the energy spectrum of photons emitted directly from Ar-39
-decays (i.e., the IB photons themselves). This is done by selecting photons
-whose parent track is an Ar-39 nucleus.</p>
-<figure class="align-default" id="id1">
+<p>We simulate Ar-39 decays in a liquid argon sphere (radius 1 cm) at the center of
+a germanium sphere (radius 5 cm), with and without the remage IB process
+(<a class="reference external" href="https://remage.readthedocs.io/en/latest/rmg-commands.html#rmg-processes-enableinnerbremsstrahlung"><code class="docutils literal notranslate"><span class="pre">/RMG/Processes/EnableInnerBremsstrahlung</span></code></a>).</p>
+<section id="ib-photon-energy-spectrum">
+<h3>IB photon energy spectrum<a class="headerlink" href="#ib-photon-energy-spectrum" title="Link to this heading">¶</a></h3>
+<p>We select the IB photons as the photons whose parent track is the Ar-39 nucleus.
+For comparison, we also show the bremsstrahlung photons emitted by the beta
+electrons, and the KUB (Knipp-Uhlenbeck-Bloch) spectrum<a class="footnote-reference brackets" href="#hayen" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> averaged over
+the simulated beta energies. IB is not biased here. The spectra are normalized
+per decay and keV, in Bayesian-blocks bins (variable widths that follow the
+statistics of the data).</p>
+<figure class="align-default" id="id2">
 <a class="reference internal image-reference" href="_images/innerbrem-gamma-vertex-energy.output.png"><img alt="_images/innerbrem-gamma-vertex-energy.output.png" src="_images/innerbrem-gamma-vertex-energy.output.png" style="width: 800px;" />
 </a>
 <figcaption>
-<p><span class="caption-text"><em>Energy spectrum of Internal Bremsstrahlung photons from Ar-39 decay. The
-spectrum shows the characteristic soft photon distribution, with most photons
-having energies below 0.5 MeV.</em></span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-text"><em>Energy spectrum of the IB photons and of the bremsstrahlung photons of the beta
+electrons from Ar-39 decays, compared with the KUB prediction for IB.</em></span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>   </p>
-<p>The spectrum shows the expected behavior: a continuous distribution dominated by
-low-energy photons, with the rate decreasing at higher energies. This matches
-theoretical predictions for IB emission.</p>
+<p>The simulated IB spectrum follows the KUB prediction in shape and normalization.
+remage samples the same formula, so this checks the sampling of the photon
+energy and of the emission probability, not the formula itself. Both photon
+spectra start at the gamma production threshold in liquid argon, 2.0 keV for the
+default production cut of 0.1 mm: no photon is created below it.</p>
 </section>
 <section id="detector-signal-comparison">
 <h3>Detector signal comparison<a class="headerlink" href="#detector-signal-comparison" title="Link to this heading">¶</a></h3>
-<p>Next, we compare the energy deposited in the HPGe detector for simulations with
-and without IB enabled. This demonstrates the observable effect of IB on
-detector response.</p>
-<figure class="align-default" id="id2">
+<p>Next, we compare the energy deposited in the germanium for simulations with and
+without IB. Energy deposited within 1 mm of the germanium surfaces is discarded
+(dead layer), which removes the beta electrons. To make the effect visible with
+fewer simulated events, the IB probability is multiplied by 30, and so is the
+bremsstrahlung probability in both simulations. The spectra are therefore not
+physical rates.</p>
+<figure class="align-default" id="id3">
 <a class="reference internal image-reference" href="_images/innerbrem-signal.output.png"><img alt="_images/innerbrem-signal.output.png" src="_images/innerbrem-signal.output.png" style="width: 800px;" />
 </a>
 <figcaption>
-<p><span class="caption-text"><em>Comparison of energy deposited in the HPGe detector for Ar-39 decays with and
-without Internal Bremsstrahlung. The spectra are rebinned to 20 keV bins for
-clarity.</em></span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+<p><span class="caption-text"><em>Energy deposited in the germanium by Ar-39 decays, with and without IB, in 3
+keV bins.</em></span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
-<p>   </p>
-<figure class="align-default" id="id3">
-<a class="reference internal image-reference" href="_images/innerbrem-difference.output.png"><img alt="_images/innerbrem-difference.output.png" src="_images/innerbrem-difference.output.png" style="width: 800px;" />
-</a>
-<figcaption>
-<p><span class="caption-text"><em>Difference in detector energy spectra (With IB - Without IB). The positive
-values at low energies indicate additional events from IB photon interactions in
-the detector.</em></span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
-</figcaption>
-</figure>
-<p>   </p>
-<p>The difference plot shows that including IB increases the number of low-energy
-events in the detector. This is expected as the soft IB photons deposit
-additional energy when they interact with the detector material. The effect is
-most pronounced below ~100 keV, consistent with the IB photon energy spectrum.</p>
-<p>These validation plots confirm that:</p>
-<ul class="simple">
-<li><p>IB photons are being generated with the correct energy distribution</p></li>
-<li><p>The detector response correctly accounts for IB contributions</p></li>
-<li><p>The magnitude of the effect is consistent with the <span class="math notranslate nohighlight">\(\sim10^{-3}\)</span> branching
-ratio</p></li>
-</ul>
-<p>For precision background modeling in low-background experiments, it is important
-to enable IB in the simulation to accurately predict the detector response near
-the analysis threshold.</p>
+<p>With IB, part of the beta energy, which would otherwise be deposited in the
+argon, is carried by a photon that can reach the germanium. This adds events in
+the germanium. The dead layer absorbs most photons below about 60 keV, so the
+excess is largest between 50 and 250 keV.</p>
 </section>
 </section>
-<section id="reference">
-<h2>Reference<a class="headerlink" href="#reference" title="Link to this heading">¶</a></h2>
-<p>The spectrum is calculated based on Hayen et al., Rev. Mod. Phys. 90, 015008
-(2018). https://journals.aps.org/rmp/abstract/10.1103/RevModPhys.90.015008 The
-calculation is described in detail in Section V Radiative Correction.</p>
 </section>
-</section>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="hayen" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>L. Hayen et al., Rev. Mod. Phys. 90, 015008 (2018), Sec. V.
+https://doi.org/10.1103/RevModPhys.90.015008</p>
+</aside>
+</aside>
 
         </article>
       </div>
@@ -400,13 +380,12 @@ calculation is described in detail in Section V Radiative Correction.</p>
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Internal Bremsstrahlung in Ar-39 decay</a><ul>
+<li><a class="reference internal" href="#">Inner bremsstrahlung in Ar-39 decay</a><ul>
 <li><a class="reference internal" href="#validation-test">Validation test</a><ul>
-<li><a class="reference internal" href="#ib-gamma-vertex-energy-spectrum">IB gamma vertex energy spectrum</a></li>
+<li><a class="reference internal" href="#ib-photon-energy-spectrum">IB photon energy spectrum</a></li>
 <li><a class="reference internal" href="#detector-signal-comparison">Detector signal comparison</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#reference">Reference</a></li>
 </ul>
 </li>
 </ul>
@@ -430,7 +409,5 @@ calculation is described in detail in Section V Radiative Correction.</p>
     <script>let toggleOpenOnPrint = 'true';</script>
     <script src="_static/togglebutton.js?v=b8b12719"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>
