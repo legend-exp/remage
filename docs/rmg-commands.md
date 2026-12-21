@@ -1715,10 +1715,13 @@ This setting is not respected by all output formats.
 
 Set output file compression level.
 
+0 disables compression, 9 is maximal; -1 uses the default.
+
+* **Range of parameters** – `level >= -1 && level <= 9`
 * **Parameter** – `level`
   * **Parameter type** – `i`
   * **Omittable** – `False`
-* **Allowed states** – `PreInit`
+* **Allowed states** – `PreInit Idle`
 
 ## `/RMG/Output/Germanium/`
 

@@ -127,8 +127,10 @@ void RMGOutputManager::DefineCommands() {
 
   fOutputMessenger->DeclareMethod("CompressionLevel", &RMGOutputManager::SetOutputCompressionLevel)
       .SetGuidance("Set output file compression level.")
+      .SetGuidance("0 disables compression, 9 is maximal; -1 uses the default.")
       .SetParameterName("level", false)
-      .SetStates(G4State_PreInit);
+      .SetRange("level >= -1 && level <= 9")
+      .SetStates(G4State_PreInit, G4State_Idle);
 }
 
 // vim: tabstop=2 shiftwidth=2 expandtab

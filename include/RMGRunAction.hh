@@ -18,6 +18,7 @@
 
 #include <filesystem>
 #include <memory>
+#include <optional>
 #include <vector>
 namespace fs = std::filesystem;
 
@@ -87,12 +88,15 @@ class RMGRunAction : public G4UserRunAction {
     [[nodiscard]] OutputFilePaths BuildOutputFile() const;
     [[nodiscard]] fs::path GetWorkerTmpPath(fs::path path, std::string extension) const;
     void PostprocessOutputFile(int number_of_primaries) const;
+    void SetupCompressionLevel();
 
     RMGRun* fRMGRun = nullptr;
     bool fIsPersistencyEnabled = false;
     bool fIsAnaManInitialized = false;
     RMGMasterGenerator* fRMGMasterGenerator = nullptr;
     OutputFilePaths fCurrentOutputFile;
+    /** @brief The analysis manager's compression level before remage overrode it, if it did. */
+    std::optional<int> fG4CompressionLevel;
 
     int fCurrentPrintModulo = -1;
 

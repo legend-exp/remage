@@ -47,8 +47,13 @@ def _run_remage_cpp(
     is_cli: bool = False,
     num_procs: int | None = 0,
     remage_exe: Path | None = None,
+    internal_args: Sequence[str] = (),
 ) -> tuple[list[int], list[signal.Signals | None], IpcResult]:
-    """run the remage-cpp executable and return the exit code as seen in bash."""
+    """run the remage-cpp executable and return the exit code as seen in bash.
+
+    ``internal_args`` are passed to remage-cpp in addition to ``args``, and may
+    contain internal options that users are not allowed to pass.
+    """
     logger = logging.getLogger("remage")
 
     remage_exe = remage_exe or find_remage_cpp()
@@ -71,10 +76,15 @@ def _run_remage_cpp(
         argv[0] = exe_name
 
     if any(
-        av.startswith(("--pipe-o-fd", "--pipe-i-fd", "--proc-num-offset"))
+        av.startswith(
+            ("--pipe-o-fd", "--pipe-i-fd", "--proc-num-offset", "--output-rewritten")
+        )
         for av in argv[1:]
     ):
-        msg = "cannot pass internal arguments --pipe-o-fd/--pipe-i-fd/--proc-num-offset"
+        msg = (
+            "cannot pass internal arguments "
+            "--pipe-o-fd/--pipe-i-fd/--proc-num-offset/--output-rewritten"
+        )
         raise RuntimeError(msg)
 
     # add our own version so that remage-cpp can check for it.
@@ -88,7 +98,11 @@ def _run_remage_cpp(
         os.set_inheritable(pipe_o_r, True)
         os.set_inheritable(pipe_o_w, False)
 
-        extra_args = [f"--pipe-o-fd={pipe_i_w}", f"--pipe-i-fd={pipe_o_r}"]
+        extra_args = [
+            f"--pipe-o-fd={pipe_i_w}",
+            f"--pipe-i-fd={pipe_o_r}",
+            *internal_args,
+        ]
         if num_procs > 1:
             extra_args.append(f"--proc-num-offset={proc_num}")
         full_args = [str(argv[0]), *extra_args, *argv[1:]]
@@ -471,8 +485,19 @@ Documentation: https://remage.readthedocs.io""",
         print(proc.stdout, end="")  # noqa: T201
         return 0, IpcResult([])
 
+    # tell remage-cpp whether its output files are only intermediate files that are
+    # rewritten in post-processing (reshaping or merging). in threaded mode it then
+    # skips compressing LH5 output, unless a compression level is set explicitly.
+    internal_args = []
+    if not py_args.flat_output or py_args.merge_output_files:
+        internal_args.append("--output-rewritten")
+
     ec_list, termsig, ipc_info = _run_remage_cpp(
-        cpp_args, is_cli=args is None, num_procs=py_args.procs, remage_exe=remage_exe
+        cpp_args,
+        is_cli=args is None,
+        num_procs=py_args.procs,
+        remage_exe=remage_exe,
+        internal_args=internal_args,
     )
     # aggregate worker exit codes by severity: any real failure (a code other
     # than 0 "success" or 2 "warnings only") dominates, and among those we keep

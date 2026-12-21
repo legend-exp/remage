@@ -15,6 +15,7 @@
 
 #include "RMGRunAction.hh"
 
+#include <charconv>
 #include <cstdint>
 #include <cstdlib>
 #include <ctime>
@@ -22,6 +23,8 @@
 #include <limits>
 #include <map>
 #include <random>
+#include <string_view>
+#include <system_error>
 #include <typeinfo>
 #include <unistd.h>
 
@@ -72,11 +75,6 @@ void RMGRunAction::SetupAnalysisManager() {
   RMGLog::Out(RMGLog::debug, "Setting up analysis manager");
 
   auto ana_man = G4AnalysisManager::Instance();
-  int compression_level = rmg_man->GetOutputCompressionLevel();
-  const char* compression_level_env = std::getenv("RMG_OUTPUT_COMPRESSION_LEVEL");
-  if (compression_level == -1 && compression_level_env)
-    compression_level = std::atoi(compression_level_env);
-  if (compression_level > -1) ana_man->SetCompressionLevel(compression_level);
 
   // otherwise the ntuples get placed in /default_ntuples (at least with HDF5 output)
   ana_man->SetNtupleDirectoryName(rmg_man->GetOutputNtupleDirectory());
@@ -128,6 +126,45 @@ void RMGRunAction::SetupAnalysisManager() {
   }
 }
 
+// called before opening the output file of each run, on each thread.
+void RMGRunAction::SetupCompressionLevel() {
+  auto rmg_man = RMGOutputManager::Instance();
+  auto ana_man = G4AnalysisManager::Instance();
+
+  // priority: macro command, then environment variable, then the automatic choice.
+  int level = rmg_man->GetOutputCompressionLevel();
+  const char* level_env = std::getenv("RMG_OUTPUT_COMPRESSION_LEVEL");
+  if (level == -1 && level_env && *level_env != '\0') {
+    const std::string_view level_str(level_env);
+    auto [ptr, ec] = std::from_chars(level_str.data(), level_str.data() + level_str.size(), level);
+    if (ec != std::errc() || ptr != level_str.data() + level_str.size() || level < -1 || level > 9) {
+      RMGLog::Out(
+          RMGLog::fatal,
+          "Invalid RMG_OUTPUT_COMPRESSION_LEVEL='",
+          level_env,
+          "', expected an integer from -1 to 9"
+      );
+    }
+  }
+
+  // compression in threaded mode is slow due to locking in HDF5. Skip it for LH5 files that the
+  // python wrapper rewrites anyway.
+  auto ext = fCurrentOutputFile.original.extension();
+  if (level == -1 && rmg_man->GetOutputIsRewritten() &&
+      !RMGManager::Instance()->IsExecSequential() && (ext == ".lh5" || ext == ".LH5")) {
+    level = 0;
+  }
+
+  if (level > -1) {
+    if (!fG4CompressionLevel) fG4CompressionLevel = ana_man->GetCompressionLevel();
+    ana_man->SetCompressionLevel(level);
+  } else if (fG4CompressionLevel) {
+    // restore the previous setting after an override in an earlier run.
+    ana_man->SetCompressionLevel(*fG4CompressionLevel);
+    fG4CompressionLevel.reset();
+  }
+}
+
 void RMGRunAction::BeginOfRunAction(const G4Run*) {
 
   RMGLog::OutDev(RMGLog::debug, "Start of run action");
@@ -155,6 +192,8 @@ void RMGRunAction::BeginOfRunAction(const G4Run*) {
           " does not exist or is not writable."
       );
     }
+
+    this->SetupCompressionLevel();
 
     auto ana_man = G4AnalysisManager::Instance();
     auto fn = fCurrentOutputFile.tmp.string();
