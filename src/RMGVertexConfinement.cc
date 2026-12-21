@@ -285,7 +285,7 @@ std::vector<G4ThreeVector> RMGVertexConfinement::SampleableObject::GetIntersecti
 
   auto solid = this->physical_volume->GetLogicalVolume()->GetSolid();
 
-  G4double dist = 0;
+  double dist = 0;
   std::vector<G4ThreeVector> intersections = {};
   G4ThreeVector int_point;
 
@@ -334,7 +334,7 @@ void RMGVertexConfinement::SampleableObject::GetDirection(G4ThreeVector& dir, G4
     );
 
   // Get the center and radius of a bounding sphere around the shape
-  G4double bounding_radius = physical_volume->GetLogicalVolume()->GetSolid()->GetExtent().GetExtentRadius();
+  double bounding_radius = physical_volume->GetLogicalVolume()->GetSolid()->GetExtent().GetExtentRadius();
 
   G4ThreeVector
       barycenter = physical_volume->GetLogicalVolume()->GetSolid()->GetExtent().GetExtentCenter();
@@ -344,13 +344,13 @@ void RMGVertexConfinement::SampleableObject::GetDirection(G4ThreeVector& dir, G4
   dir = G4ThreeVector(0.0, 0.0, -1.0);
 
   // push in rho direction by some impact parameter
-  G4double disk_phi = 2.0 * CLHEP::pi * G4UniformRand();
-  G4double disk_r = sqrt(G4UniformRand()) * bounding_radius;
+  double disk_phi = 2.0 * CLHEP::pi * G4UniformRand();
+  double disk_r = sqrt(G4UniformRand()) * bounding_radius;
   pos += G4ThreeVector(cos(disk_phi) * disk_r, sin(disk_phi) * disk_r, 0);
 
   // now rotate pos and dir by some random direction
-  G4double theta = acos((2.0 * G4UniformRand()) - 1.0);
-  G4double phi = 2.0 * CLHEP::pi * G4UniformRand();
+  double theta = acos((2.0 * G4UniformRand()) - 1.0);
+  double phi = 2.0 * CLHEP::pi * G4UniformRand();
 
   pos.rotateY(theta);
   pos.rotateZ(phi);

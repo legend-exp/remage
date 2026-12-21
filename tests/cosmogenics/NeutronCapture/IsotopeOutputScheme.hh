@@ -28,10 +28,10 @@ class IsotopeOutputScheme : public RMGVOutputScheme {
   private:
 
     // Make sure the ID will not end up being used by other detectors (should be unique)
-    G4int OutputRegisterID = 1000;
+    int OutputRegisterID = 1000;
 
-    std::vector<G4int> zOfEvent;
-    std::vector<G4int> aOfEvent;
+    std::vector<int> zOfEvent;
+    std::vector<int> aOfEvent;
 };
 
 #endif

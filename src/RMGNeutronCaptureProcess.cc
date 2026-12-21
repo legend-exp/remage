@@ -40,7 +40,7 @@ RMGNeutronCaptureProcess::RMGNeutronCaptureProcess(const G4String& processName)
   AddDataSet(new G4NeutronCaptureXS());
 }
 
-G4bool RMGNeutronCaptureProcess::IsApplicable(const G4ParticleDefinition& aParticleType) {
+bool RMGNeutronCaptureProcess::IsApplicable(const G4ParticleDefinition& aParticleType) {
   return (&aParticleType == G4Neutron::Neutron());
 }
 
@@ -51,13 +51,13 @@ G4VParticleChange* RMGNeutronCaptureProcess::PostStepDoIt(const G4Track& aTrack,
 
   auto CascadeReader = RMGGrabmayrGCReader::GetInstance();
 
-  G4int nSec = ProposedResult->GetNumberOfSecondaries();
-  G4int z = -1;
-  G4int a = -1;
-  G4bool IsApplicable = false;
+  int nSec = ProposedResult->GetNumberOfSecondaries();
+  int z = -1;
+  int a = -1;
+  bool IsApplicable = false;
   // Search through the proposed secondaries for our Isotopes of interest
   if (nSec > 0) {
-    for (G4int i = 0; i < nSec; ++i) {
+    for (int i = 0; i < nSec; ++i) {
       const auto particle = ProposedResult->GetSecondary(i)->GetParticleDefinition();
       z = particle->GetAtomicNumber();
       a = particle->GetAtomicMass() -
@@ -87,7 +87,7 @@ G4VParticleChange* RMGNeutronCaptureProcess::PostStepDoIt(const G4Track& aTrack,
   // Do our Physics. (aTrack.GetKineticEnergy() is in Geant4 internal units; the cascade ranges are in keV).
   GammaCascadeLine input = CascadeReader->GetNextEntry(z, a, aTrack.GetKineticEnergy() / u::keV);
   G4ThreeVector location = aTrack.GetPosition();
-  G4double time = aTrack.GetGlobalTime();
+  double time = aTrack.GetGlobalTime();
 
   // Expect no deposition as the total energy will be distributed
   theTotalResult->ProposeLocalEnergyDeposit(0.0);
@@ -112,7 +112,7 @@ G4VParticleChange* RMGNeutronCaptureProcess::PostStepDoIt(const G4Track& aTrack,
   theTotalResult->AddSecondary(secondary_nuc);
 
   auto particleDef_gamma = G4Gamma::Gamma();
-  for (const G4int energy : input.eg) {
+  for (const int energy : input.eg) {
     auto particle_gamma = new G4DynamicParticle(
         particleDef_gamma,
         /* aMomentumDirection */ G4RandomDirection(),

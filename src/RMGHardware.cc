@@ -358,7 +358,7 @@ G4VPhysicalVolume* RMGHardware::Construct() {
     if (!mpt) continue;
     if (!mpt->ConstPropertyExists("BIRKSCONSTANT")) continue;
 
-    G4double bc = mpt->GetConstProperty("BIRKSCONSTANT");
+    double bc = mpt->GetConstProperty("BIRKSCONSTANT");
     mat->GetIonisation()->SetBirksConstant(bc);
     RMGLog::OutFormat(
         RMGLog::debug,

@@ -17,20 +17,20 @@
 RMGSelectiveEkinMinCutProcess::RMGSelectiveEkinMinCutProcess(const G4String& process_name)
     : G4UserSpecialCuts(process_name) {}
 
-G4double RMGSelectiveEkinMinCutProcess::PostStepGetPhysicalInteractionLength(
+double RMGSelectiveEkinMinCutProcess::PostStepGetPhysicalInteractionLength(
     const G4Track& aTrack,
-    G4double previousStepSize,
+    double previousStepSize,
     G4ForceCondition* condition
 ) {
   *condition = NotForced;
 
   const auto* volume = aTrack.GetVolume();
-  if (!volume) return std::numeric_limits<G4double>::max();
+  if (!volume) return std::numeric_limits<double>::max();
 
   const auto* logical = volume->GetLogicalVolume();
   const auto& particle_name = aTrack.GetParticleDefinition()->GetParticleName();
   if (!RMGHardware::IsEminLimitParticleSelected(logical, particle_name)) {
-    return std::numeric_limits<G4double>::max();
+    return std::numeric_limits<double>::max();
   }
 
   return G4UserSpecialCuts::PostStepGetPhysicalInteractionLength(aTrack, previousStepSize, condition);

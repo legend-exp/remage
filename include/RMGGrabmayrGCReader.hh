@@ -41,11 +41,11 @@
  * energy of the recoil ion, so it is subsequently released by the Geant4 de-excitation model.
  */
 struct GammaCascadeLine {
-    G4int en;              ///< Neutron kinetic energy bin [keV].
-    G4int ex;              ///< Capture-state excitation energy [keV].
-    G4int m;               ///< Cascade multiplicity (number of @c eg entries).
-    G4int em;              ///< Missing energy not carried by the listed photons [keV].
-    std::vector<G4int> eg; ///< Photon energies of the cascade [keV].
+    int en;              ///< Neutron kinetic energy bin [keV].
+    int ex;              ///< Capture-state excitation energy [keV].
+    int m;               ///< Cascade multiplicity (number of @c eg entries).
+    int em;              ///< Missing energy not carried by the listed photons [keV].
+    std::vector<int> eg; ///< Photon energies of the cascade [keV].
 };
 
 
@@ -59,8 +59,8 @@ struct GammaCascadeLine {
  * move-constructibility.
  */
 struct GammaCascadeFileEntry {
-    G4double en_low;                     ///< Inclusive lower neutron KE bound [keV].
-    G4double en_high;                    ///< Exclusive upper neutron KE bound [keV].
+    double en_low;                       ///< Inclusive lower neutron KE bound [keV].
+    double en_high;                      ///< Exclusive upper neutron KE bound [keV].
     std::unique_ptr<std::ifstream> file; ///< Open handle to the cascade file for this bin.
 };
 
@@ -81,7 +81,7 @@ class RMGGrabmayrGCReader {
     // RMGGrabmayrGCReader& operator=(const RMGGrabmayrGCReader&) = delete;
 
     /** @brief Whether a cascade file has been registered for the @c (Z, A) isotope. */
-    G4bool IsApplicable(G4int z, G4int a);
+    bool IsApplicable(int z, int a);
     /** @brief Close all open cascade files held by this thread. */
     void CloseFiles();
 
@@ -92,7 +92,7 @@ class RMGGrabmayrGCReader {
      * outside every registered range it is clamped to the nearest bin (a one-time warning is
      * emitted per isotope). The reader cycles back to the beginning when the file is exhausted.
      */
-    GammaCascadeLine GetNextEntry(G4int z, G4int a, G4double neutron_energy_keV);
+    GammaCascadeLine GetNextEntry(int z, int a, double neutron_energy_keV);
 
   private:
 
@@ -100,14 +100,14 @@ class RMGGrabmayrGCReader {
     RMGGrabmayrGCReader();
     // map holding the cascade file(s) for each isotope, keyed by (Z, A). Each isotope may have
     // several files covering disjoint neutron kinetic-energy ranges (sorted ascending by en_low).
-    std::map<std::pair<G4int, G4int>, std::vector<GammaCascadeFileEntry>> fCascadeFiles;
-    std::set<std::pair<G4int, G4int>> fOutOfRangeWarned;
+    std::map<std::pair<int, int>, std::vector<GammaCascadeFileEntry>> fCascadeFiles;
+    std::set<std::pair<int, int>> fOutOfRangeWarned;
     std::unique_ptr<G4GenericMessenger> fGenericMessenger;
-    G4int fGammaCascadeRandomStartLocation = 0;
+    int fGammaCascadeRandomStartLocation = 0;
 
-    void SetGammaCascadeFile(G4int z, G4int a, G4String file_name);
-    void SetGammaCascadeFilelist(G4int z, G4int a, G4String filelist_name);
-    void RegisterCascadeFile(G4int z, G4int a, const G4String& file_name, G4double en_low, G4double en_high);
+    void SetGammaCascadeFile(int z, int a, G4String file_name);
+    void SetGammaCascadeFilelist(int z, int a, G4String filelist_name);
+    void RegisterCascadeFile(int z, int a, const G4String& file_name, double en_low, double en_high);
     void SetGammaCascadeRandomStartLocation(int answer);
     void SetStartLocation(std::ifstream& file) const;
 

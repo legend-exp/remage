@@ -37,7 +37,7 @@ class RMGNeutronCaptureProcess : public G4HadronicProcess {
     virtual ~RMGNeutronCaptureProcess() = default;
 
     /** @brief True for neutrons only. */
-    G4bool IsApplicable(const G4ParticleDefinition& aParticleType) final;
+    bool IsApplicable(const G4ParticleDefinition& aParticleType) final;
 
     /**
      * @brief Sample a capture and replace the final state with a tabulated gamma cascade.
