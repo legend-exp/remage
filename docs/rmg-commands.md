@@ -320,7 +320,7 @@ This is disabled by default
 
 Enable Inner Bremsstrahlung generation for beta decays
 
-This is disabled by default
+This is enabled by default
 
 * **Parameter** – `boolean`
   * **Parameter type** – `b`

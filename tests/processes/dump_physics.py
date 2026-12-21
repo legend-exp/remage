@@ -22,7 +22,7 @@ runs = [
     ("default", []),
     ("optical", ["/RMG/Processes/OpticalPhysics"]),
     ("hadr-shielding", ["/RMG/Processes/HadronicPhysics Shielding"]),
-    ("innerbrem", ["/RMG/Processes/EnableInnerBremsstrahlung"]),
+    ("no-innerbrem", ["/RMG/Processes/EnableInnerBremsstrahlung false"]),
     (
         "grabmayr",
         [
