@@ -164,6 +164,7 @@ exclude_patterns = [
     # build output of the CMake target, which contains Markdown files
     "_build",
     "_deps",
+    "AGENTS.md",
 ]
 
 # warnings filtering
