@@ -6,47 +6,45 @@ source in liquid argon-based rare event searches.
 
 ## Validation test
 
-We simulate Ar-39 decays in a liquid argon environment with an HPGe detector and
-compare simulations with and without IB enabled in Geant4. This allows us to
-quantify the impact of IB on detector observables.
-
-:::{important}
-
-In these plots, the probability to generate inner bremsstrahlung has been biased
-by a factor of 10 to make effects better visible even with a lower number of
-simulated events.
-
-:::
+We simulate Ar-39 decays in a liquid argon sphere (radius 1 cm) at the center of
+a germanium sphere (radius 5 cm), and compare simulations with and without IB
+enabled in Geant4. This allows us to quantify the impact of IB on detector
+observables.
 
 ### IB gamma vertex energy spectrum
 
 First, we extract the energy spectrum of photons emitted directly from Ar-39
 decays (i.e., the IB photons themselves). This is done by selecting photons
-whose parent track is an Ar-39 nucleus.
+whose parent track is an Ar-39 nucleus. For comparison, we also show the
+bremsstrahlung photons emitted by the beta electrons, and the KUB prediction
+(the IB spectrum implemented in remage, see the reference below) averaged over
+the simulated beta energies. IB is not biased here. The spectra are normalized
+per decay and keV, in Bayesian-blocks bins (variable widths that follow the
+statistics of the data).
 
 ```{figure} ./_img/processes/innerbrem-gamma-vertex-energy.output.png
 :width: 800px
-*Energy spectrum of Internal Bremsstrahlung photons from Ar-39 decay. The
-spectrum shows the characteristic soft photon distribution, with most photons
-having energies below 0.5 MeV.*
+*Energy spectrum of Internal Bremsstrahlung and beta bremsstrahlung photons
+from Ar-39 decay, compared with the KUB prediction for IB.*
 ```
 
 &nbsp; &nbsp;
 
-The spectrum shows the expected behavior: a continuous distribution dominated by
-low-energy photons, with the rate decreasing at higher energies. This matches
-theoretical predictions for IB emission.
+The simulated IB spectrum follows the KUB prediction in shape and normalization.
 
 ### Detector signal comparison
 
 Next, we compare the energy deposited in the HPGe detector for simulations with
 and without IB enabled. This demonstrates the observable effect of IB on
-detector response.
+detector response. Energy deposited within 1 mm of the germanium surfaces is
+discarded (dead layer), which removes the beta electrons. Here the IB and
+bremsstrahlung probabilities are multiplied by 30, to make their effect visible
+with fewer simulated events.
 
 ```{figure} ./_img/processes/innerbrem-signal.output.png
 :width: 800px
 *Comparison of energy deposited in the HPGe detector for Ar-39 decays with and
-without Internal Bremsstrahlung. The spectra are rebinned to 20 keV bins for
+without Internal Bremsstrahlung. The spectra are rebinned to 10 keV bins for
 clarity.*
 ```
 
@@ -63,15 +61,9 @@ the detector.*
 
 The difference plot shows that including IB increases the number of low-energy
 events in the detector. This is expected as the soft IB photons deposit
-additional energy when they interact with the detector material. The effect is
-most pronounced below ~100 keV, consistent with the IB photon energy spectrum.
-
-These validation plots confirm that:
-
-- IB photons are being generated with the correct energy distribution
-- The detector response correctly accounts for IB contributions
-- The magnitude of the effect is consistent with the $\sim10^{-3}$ branching
-  ratio
+additional energy when they interact with the detector material. Photons below
+about 40 keV are absorbed in the argon and in the dead layer, so the effect is
+most pronounced between 50 and 250 keV.
 
 For precision background modeling in low-background experiments, it is important
 to enable IB in the simulation to accurately predict the detector response near

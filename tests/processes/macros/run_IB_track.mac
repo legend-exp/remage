@@ -1,6 +1,6 @@
 /RMG/Manager/Logging/LogLevel detail
 
-/RMG/Geometry/RegisterDetector Germanium BEGe 001
+/RMG/Geometry/RegisterDetector Germanium Ge 001
 
 /RMG/Processes/EnableInnerBremsstrahlung true
 
@@ -17,4 +17,4 @@
 /gps/energy 0 keV
 /gps/ang/type iso
 
-/run/beamOn 500000
+/run/beamOn {EVENTS}

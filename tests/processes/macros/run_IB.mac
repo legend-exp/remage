@@ -1,12 +1,14 @@
 /RMG/Manager/Logging/LogLevel detail
 
-/RMG/Geometry/RegisterDetector Germanium BEGe 001
+/RMG/Geometry/RegisterDetector Germanium Ge 001
 
 /RMG/Processes/EnableInnerBremsstrahlung true
 
 /run/initialize
 
-/RMG/Processes/InnerBremsstrahlung/BiasingFactor 10
+/process/em/setBiasingFactor eBrem 30 false
+
+/RMG/Processes/InnerBremsstrahlung/BiasingFactor 30
 
 /RMG/Generator/Confine Volume
 /RMG/Generator/Confinement/Physical/AddVolume LAr
@@ -17,4 +19,4 @@
 /gps/energy 0 keV
 /gps/ang/type iso
 
-/run/beamOn 500000
+/run/beamOn {EVENTS}

@@ -1,8 +1,10 @@
 /RMG/Manager/Logging/LogLevel detail
 
-/RMG/Geometry/RegisterDetector Germanium BEGe 001
+/RMG/Geometry/RegisterDetector Germanium Ge 001
 
 /run/initialize
+
+/process/em/setBiasingFactor eBrem 30 false
 
 /RMG/Generator/Confine Volume
 /RMG/Generator/Confinement/Physical/AddVolume LAr
@@ -13,4 +15,4 @@
 /gps/energy 0 keV
 /gps/ang/type iso
 
-/run/beamOn 500000
+/run/beamOn {EVENTS}
