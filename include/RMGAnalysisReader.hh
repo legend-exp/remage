@@ -83,7 +83,7 @@ class RMGAnalysisReader final {
          * @brief wraps @c SetNtupleDColumn() of @ref G4VAnalysisReader. */
         auto SetNtupleDColumn(
             const std::string& name,
-            G4double& value,
+            double& value,
             const std::vector<std::string>& allowed_units = {}
         ) {
           AssertSetup(true);
@@ -94,7 +94,7 @@ class RMGAnalysisReader final {
          * @brief wraps @c SetNtupleFColumn() of @ref G4VAnalysisReader. */
         auto SetNtupleFColumn(
             const std::string& name,
-            G4float& value,
+            float& value,
             const std::vector<std::string>& allowed_units = {}
         ) {
           AssertSetup(true);
@@ -105,7 +105,7 @@ class RMGAnalysisReader final {
          * @brief wraps @c SetNtupleIColumn() of @ref G4VAnalysisReader. */
         auto SetNtupleIColumn(
             const std::string& name,
-            G4int& value,
+            int& value,
             const std::vector<std::string>& allowed_units = {}
         ) {
           AssertSetup(true);

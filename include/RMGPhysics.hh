@@ -93,10 +93,10 @@ class RMGPhysics : public G4VModularPhysicsList {
     void SetCuts() override;
 
     /** @brief Sets the energy range for the production cut table*/
-    void SetLowEnergyRange(G4double low_energy) { fLowEnergyRange = low_energy; };
+    void SetLowEnergyRange(double low_energy) { fLowEnergyRange = low_energy; };
 
     /** @brief Sets the energy range for the production cut table*/
-    void SetHighEnergyRange(G4double high_energy) { fHighEnergyRange = high_energy; };
+    void SetHighEnergyRange(double high_energy) { fHighEnergyRange = high_energy; };
 
     /** @brief Set the production cut for the default region.
      *  @details The same cut is used for electrons, positrons and gammas.
@@ -146,8 +146,8 @@ class RMGPhysics : public G4VModularPhysicsList {
     bool fUseInnerBremsstrahlung = false;
     LowEnergyEMOption fLowEnergyEMOption = LowEnergyEMOption::kLivermore;
     HadronicPhysicsListOption fHadronicPhysicsListOption = HadronicPhysicsListOption::kNone;
-    G4double fLowEnergyRange = 250 * CLHEP::eV;
-    G4double fHighEnergyRange = 100. * CLHEP::GeV;
+    double fLowEnergyRange = 250 * CLHEP::eV;
+    double fHighEnergyRange = 100. * CLHEP::GeV;
     std::unique_ptr<G4GenericMessenger> fMessenger;
     void DefineCommands();
 };

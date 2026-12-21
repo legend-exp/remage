@@ -48,17 +48,17 @@ void RMGGrabmayrGCReader::CloseFiles() {
 }
 
 // Returns true if there exists a cascade file for the Isotope Z, A
-G4bool RMGGrabmayrGCReader::IsApplicable(G4int z, G4int a) {
-  std::pair<G4int, G4int> key = std::make_pair(z, a);
+bool RMGGrabmayrGCReader::IsApplicable(int z, int a) {
+  std::pair<int, int> key = std::make_pair(z, a);
   auto it = fCascadeFiles.find(key);
   return it != fCascadeFiles.end();
 }
 
 // Returns the next cascade for the Isotope Z, A, drawing from the cascade file whose neutron
 // kinetic-energy range contains neutron_energy_keV.
-GammaCascadeLine RMGGrabmayrGCReader::GetNextEntry(G4int z, G4int a, G4double neutron_energy_keV) {
+GammaCascadeLine RMGGrabmayrGCReader::GetNextEntry(int z, int a, double neutron_energy_keV) {
   // Find the corresponding isotope
-  std::pair<G4int, G4int> key = std::make_pair(z, a);
+  std::pair<int, int> key = std::make_pair(z, a);
   auto it = fCascadeFiles.find(key);
   if (it == fCascadeFiles.end())
     RMGLog::OutFormat(RMGLog::fatal, "Isotope Z: {} A: {} does not exist.", z, a);
@@ -114,12 +114,12 @@ GammaCascadeLine RMGGrabmayrGCReader::GetNextEntry(G4int z, G4int a, G4double ne
   // parse line and return as struct. All fields are integers.
   GammaCascadeLine gamma_cascade{};
   const char* pos = line.c_str();
-  auto next_int = [&pos](G4int& out) {
+  auto next_int = [&pos](int& out) {
     char* endptr = nullptr;
     const long val = std::strtol(pos, &endptr, 10);
     if (endptr == pos) return false; // no digits consumed
     pos = endptr;
-    out = static_cast<G4int>(val);
+    out = static_cast<int>(val);
     return true;
   };
 
@@ -129,7 +129,7 @@ GammaCascadeLine RMGGrabmayrGCReader::GetNextEntry(G4int z, G4int a, G4double ne
   }
   gamma_cascade.eg.reserve(gamma_cascade.m);
   for (int i = 0; i < gamma_cascade.m; i++) {
-    G4int eg_value = 0;
+    int eg_value = 0;
     if (!next_int(eg_value)) {
       RMGLog::Out(RMGLog::fatal, "Failed to read gamma energy from file. Exit!");
     }
@@ -171,11 +171,11 @@ void RMGGrabmayrGCReader::SetStartLocation(std::ifstream& file) const {
 }
 
 void RMGGrabmayrGCReader::RegisterCascadeFile(
-    const G4int z,
-    const G4int a,
+    const int z,
+    const int a,
     const G4String& file_name,
-    const G4double en_low,
-    const G4double en_high
+    const double en_low,
+    const double en_high
 ) {
   RMGLog::Out(RMGLog::detail, "Opening file ", file_name);
   std::unique_ptr<std::ifstream> file = std::make_unique<std::ifstream>(file_name);
@@ -192,7 +192,7 @@ void RMGGrabmayrGCReader::RegisterCascadeFile(
   );
 }
 
-void RMGGrabmayrGCReader::SetGammaCascadeFile(const G4int z, const G4int a, const G4String file_name) {
+void RMGGrabmayrGCReader::SetGammaCascadeFile(const int z, const int a, const G4String file_name) {
   // Legacy single file case
   const auto key = std::make_pair(z, a);
   fCascadeFiles.erase(key);
@@ -201,11 +201,7 @@ void RMGGrabmayrGCReader::SetGammaCascadeFile(const G4int z, const G4int a, cons
   RegisterCascadeFile(z, a, file_name, 0.0, 0.0);
 }
 
-void RMGGrabmayrGCReader::SetGammaCascadeFilelist(
-    const G4int z,
-    const G4int a,
-    const G4String filelist_name
-) {
+void RMGGrabmayrGCReader::SetGammaCascadeFilelist(const int z, const int a, const G4String filelist_name) {
   const auto key = std::make_pair(z, a);
   fCascadeFiles.erase(key);
   fOutOfRangeWarned.erase(key);
@@ -227,8 +223,8 @@ void RMGGrabmayrGCReader::SetGammaCascadeFilelist(
 
     std::istringstream iss(line);
     std::string file_name;
-    G4double en_low = 0.0;
-    G4double en_high = 0.0;
+    double en_low = 0.0;
+    double en_high = 0.0;
     if (!(iss >> file_name >> en_low >> en_high)) {
       RMGLog::Out(
           RMGLog::fatal,

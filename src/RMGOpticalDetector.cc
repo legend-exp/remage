@@ -33,7 +33,7 @@ G4ThreadLocal G4Allocator<RMGOpticalDetectorHit>* RMGOpticalDetectorHitAllocator
 /// \endcond
 
 // NOTE: does this make sense?
-G4bool RMGOpticalDetectorHit::operator==(const RMGOpticalDetectorHit& right) const {
+bool RMGOpticalDetectorHit::operator==(const RMGOpticalDetectorHit& right) const {
   return this == &right;
 }
 

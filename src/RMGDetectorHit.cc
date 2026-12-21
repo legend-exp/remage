@@ -27,7 +27,7 @@ G4ThreadLocal G4Allocator<RMGDetectorHit>* RMGDetectorHitAllocator = nullptr;
 /// \endcond
 
 // NOTE: does this make sense?
-G4bool RMGDetectorHit::operator==(const RMGDetectorHit& right) const { return this == &right; }
+bool RMGDetectorHit::operator==(const RMGDetectorHit& right) const { return this == &right; }
 
 void RMGDetectorHit::Print() {
   RMGLog::Out(

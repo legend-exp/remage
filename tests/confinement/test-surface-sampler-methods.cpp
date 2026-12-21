@@ -32,14 +32,14 @@
 class MyDetectorConstruction : public G4VUserDetectorConstruction {
   public:
 
-    G4double fRadius;
+    double fRadius;
     std::vector<G4ThreeVector> fPoints;
     G4LogicalVolume* fLog;
     G4ThreeVector fCenter;
 
     MyDetectorConstruction(
         G4ThreeVector center,
-        G4double radius,
+        double radius,
         std::vector<G4ThreeVector> points,
         G4LogicalVolume* solid_log
     ) {

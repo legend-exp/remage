@@ -37,17 +37,17 @@ namespace u = CLHEP;
  * (@c fTheta, @c fPhi) form.
  */
 struct RMGGeneratorMUSUNCosmicMuons_Data {
-    G4int fID;
-    G4int fType;
-    G4double fEkin;
-    G4double fX;
-    G4double fY;
-    G4double fZ;
-    G4double fTheta;
-    G4double fPhi;
-    G4double fPx;
-    G4double fPy;
-    G4double fPz;
+    int fID;
+    int fType;
+    double fEkin;
+    double fX;
+    double fY;
+    double fZ;
+    double fTheta;
+    double fPhi;
+    double fPx;
+    double fPy;
+    double fPz;
 };
 
 

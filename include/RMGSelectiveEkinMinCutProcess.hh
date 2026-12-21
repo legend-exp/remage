@@ -29,9 +29,9 @@ class RMGSelectiveEkinMinCutProcess : public G4UserSpecialCuts {
      * @brief Defer to the base class only when the volume/particle pair is registered for
      * a selective cut; otherwise return an infinite interaction length.
      */
-    G4double PostStepGetPhysicalInteractionLength(
+    double PostStepGetPhysicalInteractionLength(
         const G4Track& aTrack,
-        G4double previousStepSize,
+        double previousStepSize,
         G4ForceCondition* condition
     ) override;
 };
