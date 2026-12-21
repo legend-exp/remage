@@ -33,21 +33,26 @@ int main() {
   double worst = 0;
   int n_checked = 0;
 
-  for (double cut : {10 * u::eV, 250 * u::eV, 2 * u::keV, 20 * u::keV, 200 * u::keV, 2 * u::MeV}) {
-    // electron kinetic energies from just above the cut to 30 MeV, equally spaced in ln(energy)
-    const int n = 2000;
-    for (int i = 0; i < n; i++) {
-      const double energy = cut * (1 + 1e-9) *
-                            std::pow(30 * u::MeV / cut, static_cast<double>(i) / (n - 1));
-      const double p = RMGInnerBremsstrahlungProcess::ComputeIBSpectrum(energy, cut, log_omegas, cdf);
-      const double bound = RMGInnerBremsstrahlungProcess::EmissionProbabilityBound(energy, cut);
-      if (!(p <= bound)) {
-        std::cout << "bound " << bound << " below probability " << p << " at " << energy / u::keV
-                  << " keV, cut " << cut / u::keV << " keV\n";
-        return 1;
+  // daughter nuclei of beta- (Z > 0) and beta+ (Z < 0) decays
+  for (int z : {1, 3, 10, 19, 40, 60, 83, 100, -1, -10, -30, -60, -90}) {
+    const int a = std::max(3, (2 * std::abs(z)) + 1);
+    for (double cut : {10 * u::eV, 250 * u::eV, 2 * u::keV, 20 * u::keV, 200 * u::keV, 2 * u::MeV}) {
+      // electron kinetic energies from just above the cut to 30 MeV, equally spaced in ln(energy)
+      const int n = 300;
+      for (int i = 0; i < n; i++) {
+        const double energy = cut * (1 + 1e-9) *
+                              std::pow(30 * u::MeV / cut, static_cast<double>(i) / (n - 1));
+        const double
+            p = RMGInnerBremsstrahlungProcess::ComputeIBSpectrum(energy, cut, log_omegas, cdf, z, a);
+        const double bound = RMGInnerBremsstrahlungProcess::EmissionProbabilityBound(energy, cut, z, a);
+        if (!(p <= bound)) {
+          std::cout << "bound " << bound << " below probability " << p << " at " << energy / u::keV
+                    << " keV, cut " << cut / u::keV << " keV, Z = " << z << "\n";
+          return 1;
+        }
+        if (bound > 0) worst = std::max(worst, p / bound);
+        n_checked++;
       }
-      if (bound > 0) worst = std::max(worst, p / bound);
-      n_checked++;
     }
   }
 
