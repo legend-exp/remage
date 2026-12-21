@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.2.2 (2026-12-09)
+
+### What's Changed
+* perf(python): batch the writes of merged hit tables by @gipert in https://github.com/legend-exp/remage/pull/775
+* perf(python): group steps into hits with numpy, read small tables once by @gipert in https://github.com/legend-exp/remage/pull/778
+* fix(python): drop optical surfaces in geombench temporary GDML by @gipert in https://github.com/legend-exp/remage/pull/785
+* perf(python): post-process the output files in parallel by @gipert in https://github.com/legend-exp/remage/pull/782
+* output: add optional position output to optical scheme by @ManuelHu in https://github.com/legend-exp/remage/pull/792
+* perf(python): move evtid column back to int32 by @ManuelHu in https://github.com/legend-exp/remage/pull/783
+
+### Docs changes
+
+* ci: add workflow to copy changelog to repo contents by @ManuelHu in https://github.com/legend-exp/remage/pull/784
+* ci: add weekly check for new Geant4 releases by @gipert in https://github.com/legend-exp/remage/pull/774
+* docs: do not fail when tag file is unavailable by @ManuelHu in https://github.com/legend-exp/remage/pull/779
+
+
+**Full Changelog**: https://github.com/legend-exp/remage/compare/v1.2.1...v1.2.2
+
 ## v1.2.1 (2026-11-03)
 
 ### What's Changed
