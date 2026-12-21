@@ -163,10 +163,23 @@ jobs:
         run: |
           # native dependencies for pyg4ometry
           brew update
-          brew install opencascade cgal gmp mpfr boost
+          brew install cgal gmp mpfr boost
 
-          conda install "conda-forge::geant4=11.4.*" conda-forge::bxdecay0 "conda-forge::python<3.14" conda-forge::expat conda-forge::zlib
+          # install
+          conda install \
+            "conda-forge::geant4=11.4.*" \
+            conda-forge::bxdecay0 \
+            "conda-forge::python<3.14" \
+            conda-forge::expat \
+            conda-forge::zlib \
+            "conda-forge::occt=7.9.*=novtk*"
           echo "CMAKE_PREFIX_PATH=$CONDA_PREFIX" >> $GITHUB_ENV
+
+          # the pyg4ometry macOS wheel hard-links /opt/homebrew/opt/opencascade/lib/libTK*.7.9.dylib,
+          # but homebrew moved to OCCT 8 (no versioned formula). Serve the binary-compatible
+          # conda-forge OCCT 7.9 libraries under that path instead of compiling pyg4ometry.
+          mkdir -p /opt/homebrew/opt/opencascade
+          ln -sfn "$CONDA_PREFIX/lib" /opt/homebrew/opt/opencascade/lib
 
       - name: Build project
         run: |
