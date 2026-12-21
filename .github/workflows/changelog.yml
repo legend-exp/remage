@@ -9,10 +9,14 @@ jobs:
   changelog:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # needed to push the commit
+      contents: write # needed to push the branch
+      pull-requests: write # needed to open the pull request
+
+    env:
+      BRANCH: chore/update-changelog
 
     steps:
-      # check out the default branch, otherwise `git push` might fail
+      # check out the default branch, so the PR is based on it
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.repository.default_branch }}
@@ -22,10 +26,30 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/export_changelog.py ${{ github.repository }} CHANGELOG.md
 
-      - name: Commit and push
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE: ${{ github.event.repository.default_branch }}
         run: |
+          if git diff --quiet -- CHANGELOG.md; then
+            echo "CHANGELOG.md is up to date, nothing to do"
+            exit 0
+          fi
+
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
           git add CHANGELOG.md
-          git diff --cached --quiet || git commit -m "chore: update CHANGELOG.md"
-          git push
+          git commit -m "chore: update CHANGELOG.md"
+          git push --force origin "$BRANCH"
+
+          # reuse an already open PR from a previous run (the force-push updated it)
+          if [ -n "$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json number --jq '.[].number')" ]; then
+            echo "pull request already open, updated its branch"
+          else
+            gh pr create \
+              --base "$BASE" \
+              --head "$BRANCH" \
+              --title "chore: update CHANGELOG.md" \
+              --body "Automated changelog export, triggered by ${{ github.event_name }} (run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+          fi
