@@ -111,7 +111,9 @@ class RMGOutputManager {
      */
     [[nodiscard]] bool GetOutputNtupleUseVolumeName() const { return fOutputNtupleUseVolumeName; }
     /** @brief Gets the user-configured output compression level. */
-    int GetOutputCompressionLevel() const { return fOutputCompression; }
+    [[nodiscard]] int GetOutputCompressionLevel() const { return fOutputCompression; }
+    /** @brief Whether the output files are only intermediate files rewritten by the python wrapper. */
+    [[nodiscard]] bool GetOutputIsRewritten() const { return fOutputIsRewritten; }
 
     /**
      * @brief Retrieves the set of registered ntuple detector identifiers.
@@ -169,6 +171,12 @@ class RMGOutputManager {
      * @param level the new level, or -1 to use the default settings
      */
     void SetOutputCompressionLevel(int level) { fOutputCompression = level; }
+    /**
+     * @brief Marks the output files as intermediate files that the python wrapper rewrites.
+     * @details LH5 output from threaded runs is then written uncompressed, unless a compression
+     * level is set explicitly; HDF5 compression with multiple threads is slow due to locking.
+     */
+    void SetOutputIsRewritten(bool rewritten) { fOutputIsRewritten = rewritten; }
 
     /**
      * @brief Registers an alreaday created ntuple for a given detector.
@@ -247,6 +255,7 @@ class RMGOutputManager {
     std::string fOutputNtupleDirectory = "stp";
     std::string fOutputGroup;
     int fOutputCompression = -1;
+    bool fOutputIsRewritten = false;
 
     /** @brief Mapping of detector UIDs assigned by remage to the Geant4 ntuple
      * IDs and the ntuple names (written to disk).

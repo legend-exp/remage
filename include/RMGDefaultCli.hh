@@ -79,6 +79,7 @@ class RMGDefaultCli {
     bool interactive = false;
     bool overwrite_output = false;
     bool append_output = false;
+    bool output_rewritten = false;
     int pipe_fd_out = -1, pipe_fd_in = -1;
     int proc_num_offset = -1;
     std::vector<std::string> gdmls;

@@ -106,6 +106,12 @@ void RMGDefaultCli::SetupCli(CLI::App& app) {
          "Add the output to existing output files, keeping the objects this run does not write"
   )
       ->excludes("--overwrite");
+  app.add_flag(
+         "--output-rewritten",
+         output_rewritten,
+         "Output files are intermediate files rewritten by the python wrapper (internal)"
+  )
+      ->group(""); // group("") hides the option from help output.
   app.add_option(
          "--pipe-o-fd",
          pipe_fd_out,
@@ -217,6 +223,7 @@ void RMGDefaultCli::SetupOutput(RMGManager& manager) {
   manager.GetOutputManager()->SetOutputAppendToFiles(append_output);
   if (!output.empty()) manager.GetOutputManager()->SetOutputFileName(output);
   manager.GetOutputManager()->SetOutputGroup(output_group);
+  manager.GetOutputManager()->SetOutputIsRewritten(output_rewritten);
 }
 
 void RMGDefaultCli::SetupGeometry(RMGManager& manager) {
