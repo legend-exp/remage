@@ -170,6 +170,8 @@ engineers. Clarity first, brevity second: when they conflict, choose clarity.
   the PR branch: pull them before pushing again
 - After CI: check the Read the Docs preview build linked in the PR checks, and
   the test outputs (`*.output.*`) in the GitHub Actions artifacts
+- Validation suite on a PR: add the `run-validation` label (expensive, ask
+  first). See [`tests/AGENTS.md`](tests/AGENTS.md)
 - Every change comes with documentation and tests
 
 ## Boundaries
