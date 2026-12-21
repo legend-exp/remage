@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import awkward as ak
-import boost_histogram as bh
 import hist
 import lh5
 import matplotlib.pyplot as plt
@@ -51,7 +50,7 @@ def plot_vertex_energy():
     )
 
     fig, ax = plt.subplots(figsize=(10, 4))
-    for mask, label in [(ib, "IB"), (brem, "beta bremsstrahlung")]:
+    for mask, label in [(brem, "beta bremsstrahlung"), (ib, "IB")]:
         h = hist_bblocks(ekin[mask], prebin_width=0.1)
         mplhep.histplot(
             h.values() / h.axes[0].widths / n_dec,
@@ -69,7 +68,7 @@ def plot_vertex_energy():
 
     ax.set_xscale("log")
     ax.set_xlim(1, 600)
-    ax.set_ylim(bottom=1e-8)
+    ax.set_ylim(1e-8, 1e-2)
     ax.set_yscale("log")
     ax.set_xlabel("photon energy [keV]")
     ax.set_ylabel("photons / (keV decay)")
@@ -82,7 +81,7 @@ def get_histogram(detid, filename):
     """Read data and return a filled histogram."""
     data = lh5.read_as(f"hit/{detid}", filename, "ak")
 
-    h = hist.new.Reg(100, 0, 500, name="energy [keV]").Double()
+    h = hist.new.Reg(190, 0, 570, name="energy [keV]").Double()
     h.fill(data.active_energy[data.active_energy > 0])
     return h
 
@@ -91,33 +90,13 @@ def plot_energy_comparison():
     h_IB = get_histogram("det001", "output_IB.lh5")
     h_noIB = get_histogram("det001", "output_noIB.lh5")
 
-    h_IB_rebinned = h_IB.copy()
-    h_IB_rebinned = h_IB_rebinned[bh.rebin(2)]
-
-    h_noIB_rebinned = h_noIB.copy()
-    h_noIB_rebinned = h_noIB_rebinned[bh.rebin(2)]
-
-    diff_rebinned = h_IB - h_noIB
-    diff_rebinned = diff_rebinned[bh.rebin(2)]
-
-    # Plot the rebinned histograms
     plt.subplots(figsize=(10, 3))
-    h_IB_rebinned.plot(yerr=False, label="With IB")
-    h_noIB_rebinned.plot(yerr=False, label="Without IB")
-
-    plt.ylabel("counts / 10 keV")
+    h_IB.plot(yerr=False, label="With IB")
+    h_noIB.plot(yerr=False, label="Without IB")
+    plt.ylabel("counts / 3 keV")
     plt.legend()
     plt.savefig("innerbrem-signal.output.png")
     plt.savefig("innerbrem-signal.output.pdf")
-
-    # Plot the rebinned difference
-    plt.subplots(figsize=(10, 3))
-    diff_rebinned.plot(yerr=False, label="difference")
-    plt.axhline(0, color="k", linestyle="--", linewidth=1)
-    plt.ylabel("counts difference / 10 keV")
-    plt.legend()
-    plt.savefig("innerbrem-difference.output.png")
-    plt.savefig("innerbrem-difference.output.pdf")
 
 
 plot_vertex_energy()
