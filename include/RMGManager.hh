@@ -19,6 +19,7 @@
 #include <atomic>
 #include <memory>
 #include <set>
+#include <type_traits>
 #include <vector>
 
 #include "G4RunManager.hh"
@@ -31,6 +32,15 @@
 #include "RMGLog.hh"
 #include "RMGOutputManager.hh"
 #include "RMGUserInit.hh"
+
+// in our code-base we prefer to use the plain type names instead of the G4-prefixed names.
+// check here that we always get the correct types and upstream does not change this.
+static_assert(std::is_same_v<G4int, int>);
+static_assert(std::is_same_v<G4long, long>);
+static_assert(std::is_same_v<G4float, float>);
+static_assert(std::is_same_v<G4double, double>);
+static_assert(std::is_same_v<G4bool, bool>);
+static_assert(std::is_base_of_v<std::string, G4String>);
 
 class G4VUserPhysicsList;
 class RMGHardware;
