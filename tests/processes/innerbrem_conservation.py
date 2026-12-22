@@ -5,6 +5,7 @@ import lh5
 import numpy as np
 import pyg4ometry as pg
 import pytest
+from innerbrem_spectrum import ib_spectrum
 from remage import remage_run
 
 # Ar39 ground-state-to-ground-state beta- Q value (ENSDF).
@@ -219,19 +220,6 @@ def test_no_ib_from_conversion_electrons(tmp_path):
     assert max(e_gamma.values(), default=0) < 0.0375  # MeV
 
 
-def _phi(w_prime, omega):
-    """IB emission probability per unit photon energy, in electron masses (Hayen et al., RMP 90, 015008)."""
-    w = np.maximum(w_prime - omega, 1 + 1e-12)
-    p = np.sqrt(w**2 - 1)
-    p_prime = np.sqrt(w_prime**2 - 1)
-    phi = (
-        p
-        / (137.035999 * np.pi * omega * p_prime)
-        * ((w**2 + w_prime**2) / (w_prime * p) * np.log(w + p) - 2)
-    )
-    return np.where(w_prime - omega > 1, np.clip(phi, 0, None), 0)
-
-
 def test_photon_spectrum(tmp_path):
     gdml = tmp_path / "geometry.gdml"
     writer = pg.gdml.Writer()
@@ -278,7 +266,8 @@ def test_photon_spectrum(tmp_path):
     log_omega = np.linspace(np.log(250e-6 / m_e), np.log(t_beta.max()), 4001)
     expected = np.zeros_like(log_omega)
     for chunk in np.array_split(t_beta, len(t_beta) // 500 + 1):
-        f = np.exp(log_omega) * _phi(chunk[:, None] + 1, np.exp(log_omega))
+        # K42 decays to Ca42
+        f = np.exp(log_omega) * ib_spectrum(chunk[:, None] + 1, np.exp(log_omega), 20)
         f = f.sum(axis=0) * bias
         expected[1:] += np.cumsum(0.5 * (f[1:] + f[:-1]) * np.diff(log_omega))
 

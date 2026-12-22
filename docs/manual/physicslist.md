@@ -235,9 +235,10 @@ directly from the nucleus during the decay process itself.
 
 The IB photon energy spectrum is continuous, extending from zero up to the
 Q-value of the decay. For Ar-39 (Q = 565 keV), the IB photons are typically soft
-(low energy), with most photons below 0.5 MeV. The spectrum is calculated based
-on [^innerbremsstrahlung]. The gamma production cuts are respected (see
-{ref}`manual-physicslist-cuts`).
+(low energy), with most photons below 0.5 MeV. The spectrum is calculated with
+the formula of Knipp, Uhlenbeck and Bloch[^innerbremsstrahlung], corrected for
+the electric field of the daughter nucleus as in [^ivanov]. The gamma production
+cuts are respected (see {ref}`manual-physicslist-cuts`).
 
 The inner bremsstrahlung process is disabled by default in _remage_. To activate
 it, please use the command
@@ -341,6 +342,10 @@ package, see {doc}`pygeomtools:region`.
     Hayen et al., in Rev. Mod. Phys. 90, 015008 (2018). doi:
     [10.1103/RevModPhys.90.015008](https://doi.org/10.1103/RevModPhys.90.015008).
     The calculation is described in detail in Section V (Radiative Correction).
+
+[^ivanov]:
+    A. N. Ivanov et al., Phys. Rev. C 90, 064608 (2014). doi:
+    [10.1103/PhysRevC.90.064608](https://doi.org/10.1103/PhysRevC.90.064608).
 
 [^QGSP_BIC]:
     see the "Hadronic Component" and "Related Physics Lists" sections in the

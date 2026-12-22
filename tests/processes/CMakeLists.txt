@@ -45,3 +45,15 @@ set_tests_properties(processes/build-test-innerbrem-bound PROPERTIES FIXTURES_SE
 add_test(NAME processes/innerbrem-bound COMMAND test-innerbrem-bound)
 set_tests_properties(processes/innerbrem-bound PROPERTIES FIXTURES_REQUIRED
                                                           innerbrem-bound-fixture)
+
+# the Coulomb correction of the inner bremsstrahlung spectrum, against reference values
+add_executable(test-innerbrem-coulomb EXCLUDE_FROM_ALL test-innerbrem-coulomb.cc)
+target_link_libraries(test-innerbrem-coulomb PUBLIC remage)
+add_test(NAME processes/build-test-innerbrem-coulomb
+         COMMAND "${CMAKE_COMMAND}" --build "${CMAKE_BINARY_DIR}" --config "$<CONFIG>" --target
+                 test-innerbrem-coulomb)
+set_tests_properties(processes/build-test-innerbrem-coulomb PROPERTIES FIXTURES_SETUP
+                                                                       innerbrem-coulomb-fixture)
+add_test(NAME processes/innerbrem-coulomb COMMAND test-innerbrem-coulomb)
+set_tests_properties(processes/innerbrem-coulomb PROPERTIES FIXTURES_REQUIRED
+                                                            innerbrem-coulomb-fixture)

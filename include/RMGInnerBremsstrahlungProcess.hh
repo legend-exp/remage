@@ -28,6 +28,8 @@
 #include "G4WrapperProcess.hh"
 #include "globals.hh"
 
+class G4BetaDecayCorrections;
+
 class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
 
   public:
@@ -114,35 +116,67 @@ class RMGInnerBremsstrahlungProcess : public G4WrapperProcess {
      * @param gamma_cut Lowest photon energy (gamma production cut in energy units).
      * @param log_omegas Output: grid of ln(omega).
      * @param cdf Output: cumulative (unnormalized) distribution over @p log_omegas.
+     * @param daughter_z Atomic number of the daughter nucleus, negative for beta+ decays.
+     * @param daughter_a Mass number of the daughter nucleus.
      * @return Total IB probability (integral of the spectrum).
      */
     static double ComputeIBSpectrum(
         double electron_energy,
         double gamma_cut,
         std::vector<double>& log_omegas,
-        std::vector<double>& cdf
+        std::vector<double>& cdf,
+        int daughter_z,
+        int daughter_a
     );
 
     /**
      * @brief Upper bound of the emission probability computed by @c ComputeIBSpectrum.
-     * @details omega * Phi decreases with omega, so its limit at omega -> 0 times
-     * ln(omega_max / omega_min) bounds its integral.
+     * @details omega * Phi has no maximum inside the photon energy range, so its largest value at
+     * the two ends of the range times ln(omega_max / omega_min) bounds its integral.
      *
      * @param electron_energy Kinetic energy of the beta electron, above @p gamma_cut.
      * @param gamma_cut Lowest photon energy (gamma production cut in energy units).
+     * @param daughter_z Atomic number of the daughter nucleus, negative for beta+ decays.
+     * @param daughter_a Mass number of the daughter nucleus.
      */
-    static double EmissionProbabilityBound(double electron_energy, double gamma_cut);
+    static double EmissionProbabilityBound(
+        double electron_energy,
+        double gamma_cut,
+        int daughter_z,
+        int daughter_a
+    );
+
+    /**
+     * @brief IB photon spectrum of one beta electron.
+     * @details Probability that a beta electron of total energy @p W_prime emits a photon of
+     * energy @p omega, per unit @p omega (both in units of the electron mass). Formula of Knipp,
+     * Uhlenbeck and Bloch (KUB, Hayen et al., Rev. Mod. Phys. 90, 015008 (2018), Sec. V), times
+     * the correction for the electric field of the daughter nucleus of Ivanov et al., Phys. Rev.
+     * C 90, 064608 (2014), Eqs. 15 and 16: F(W) / F(W') (1 + delta2). F is the Fermi function of
+     * the Geant4 beta spectrum (@c G4BetaDecayCorrections), taken at the electron total energy
+     * after (W) and before (W') the emission, and delta2 is the term of order (alpha Z)^2. The
+     * nuclear recoil terms are left out.
+     *
+     * @param W_prime Total electron energy before the emission, in units of the electron mass.
+     * @param omega Photon energy, in units of the electron mass.
+     * @param daughter_z Atomic number of the daughter nucleus, negative for beta+ decays.
+     * @param daughter_a Mass number of the daughter nucleus.
+     */
+    static double PhiFunction(double W_prime, double omega, int daughter_z, int daughter_a);
 
   private:
 
     /**
-     * @brief Calculates the phi function for Inner Bremsstrahlung spectrum.
-     *
-     * @param W_prime Dimensionless electron energy before photon emission.
-     * @param omega Dimensionless photon energy.
-     * @return Value of the phi function.
+     * @brief As the public @c PhiFunction, with the Fermi function @p fermi of the daughter nucleus
+     * and its value @p fermi_prime at @p W_prime, which do not change along the spectrum.
      */
-    static double PhiFunction(double W_prime, double omega);
+    static double PhiFunction(
+        double W_prime,
+        double omega,
+        int daughter_z,
+        G4BetaDecayCorrections& fermi,
+        double fermi_prime
+    );
 
     /**
      * @brief Samples a photon energy from a precomputed Inner Bremsstrahlung spectrum.

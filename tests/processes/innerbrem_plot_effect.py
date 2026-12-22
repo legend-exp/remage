@@ -6,28 +6,14 @@ import lh5
 import matplotlib.pyplot as plt
 import mplhep
 import numpy as np
+from innerbrem_spectrum import ib_spectrum
 from pygama.math.rebin import hist_bblocks
-from scipy.constants import fine_structure
 
 M_E = 510.99895  # electron mass [keV]
 
 plt.rcParams["lines.linewidth"] = 1
 plt.rcParams["font.size"] = 12
 plt.rcParams["figure.figsize"] = (10, 3)
-
-
-def kub_spectrum(t_beta, e_gamma):
-    """KUB IB spectrum (Hayen et al. 2018) per keV, for beta kinetic and photon energies in keV."""
-    w0 = t_beta / M_E + 1
-    w = np.maximum(w0 - e_gamma / M_E, 1)
-    p = np.sqrt(np.clip(w**2 - 1, 1e-12, None))
-    phi = (
-        fine_structure
-        * p
-        / (np.pi * e_gamma * np.sqrt(w0**2 - 1))
-        * ((w**2 + w0**2) / (w0 * p) * np.log(w + p) - 2)
-    )
-    return np.where(w > 1, np.clip(phi, 0, None), 0)
 
 
 def plot_vertex_energy():
@@ -60,11 +46,12 @@ def plot_vertex_energy():
             label=label,
         )
 
-    # KUB spectrum averaged over the simulated beta energies (1 keV bins)
+    # IB spectrum averaged over the simulated beta energies (1 keV bins). Ar39 decays to K39.
     n_beta, t_edges = np.histogram(ekin[beta], bins=np.arange(0, 600))
     e_gamma = np.arange(ekin[ib].min(), 565, 0.5)
-    kub = n_beta @ kub_spectrum(t_edges[:-1, None] + 0.5, e_gamma) / n_dec
-    ax.plot(e_gamma, kub, color="k", label="IB, KUB formula")
+    w_prime = (t_edges[:-1, None] + 0.5) / M_E + 1
+    spec = n_beta @ ib_spectrum(w_prime, e_gamma / M_E, 19) / M_E / n_dec
+    ax.plot(e_gamma, spec, "k-", label="IB, model")
 
     ax.set_xscale("log")
     ax.set_xlim(1, 600)
