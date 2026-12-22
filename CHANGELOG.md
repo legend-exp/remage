@@ -1,5 +1,50 @@
 # Changelog
 
+## v1.2.3 (2026-12-22)
+
+### What's Changed
+
+* fix(python): fix tcm writing after recent pygama update by @ManuelHu in https://github.com/legend-exp/remage/pull/797
+* fix(python): reshape geombench maps for non-cubic grids by @gipert in https://github.com/legend-exp/remage/pull/786
+* optionally store vertex volume name hash by @ManuelHu in https://github.com/legend-exp/remage/pull/780
+* fix(macro): do not throw on invalid-as-pathname inline macro commands by @ManuelHu in https://github.com/legend-exp/remage/pull/807
+* fix: emit inner bremsstrahlung only from beta electrons by @gipert in https://github.com/legend-exp/remage/pull/806
+* fix: integrate and sample the IB photon spectrum in ln(omega) by @gipert in https://github.com/legend-exp/remage/pull/808
+* fix: use the gamma production cut as lowest IB photon energy by @gipert in https://github.com/legend-exp/remage/pull/809
+* perf: integrate the IB spectrum only for few beta electrons by @gipert in https://github.com/legend-exp/remage/pull/810
+* fix: keep the name of the radioactive decay process with IB by @gipert in https://github.com/legend-exp/remage/pull/811
+* fix: warn only once when the biased IB probability exceeds 1 by @gipert in https://github.com/legend-exp/remage/pull/812
+* output: add a setting to change the compression level by @ManuelHu in https://github.com/legend-exp/remage/pull/813
+
+### Docs and test changes
+* tests: also write PDF images by @ManuelHu in https://github.com/legend-exp/remage/pull/796
+* feat: improve remage usability for AI agents by @gipert in https://github.com/legend-exp/remage/pull/802
+* feat: add remage-example, a built-in example simulation by @gipert in https://github.com/legend-exp/remage/pull/803
+* feat: add an agent skill for running remage simulations by @gipert in https://github.com/legend-exp/remage/pull/804
+* docs: rewrite AGENTS.md and add per-folder agent notes by @gipert in https://github.com/legend-exp/remage/pull/805
+* tests: improve the inner bremsstrahlung validation by @gipert in https://github.com/legend-exp/remage/pull/814
+
+**Full Changelog**: https://github.com/legend-exp/remage/compare/v1.2.2...v1.2.3
+
+## v1.2.2 (2026-12-09)
+
+### What's Changed
+* perf(python): batch the writes of merged hit tables by @gipert in https://github.com/legend-exp/remage/pull/775
+* perf(python): group steps into hits with numpy, read small tables once by @gipert in https://github.com/legend-exp/remage/pull/778
+* fix(python): drop optical surfaces in geombench temporary GDML by @gipert in https://github.com/legend-exp/remage/pull/785
+* perf(python): post-process the output files in parallel by @gipert in https://github.com/legend-exp/remage/pull/782
+* output: add optional position output to optical scheme by @ManuelHu in https://github.com/legend-exp/remage/pull/792
+* perf(python): move evtid column back to int32 by @ManuelHu in https://github.com/legend-exp/remage/pull/783
+
+### Docs changes
+
+* ci: add workflow to copy changelog to repo contents by @ManuelHu in https://github.com/legend-exp/remage/pull/784
+* ci: add weekly check for new Geant4 releases by @gipert in https://github.com/legend-exp/remage/pull/774
+* docs: do not fail when tag file is unavailable by @ManuelHu in https://github.com/legend-exp/remage/pull/779
+
+
+**Full Changelog**: https://github.com/legend-exp/remage/compare/v1.2.1...v1.2.2
+
 ## v1.2.1 (2026-11-03)
 
 ### What's Changed
