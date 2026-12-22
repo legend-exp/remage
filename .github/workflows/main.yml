@@ -26,6 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         container_version:
+          - G4.11.5
           - latest
           - stable
           - slim
@@ -167,7 +168,7 @@ jobs:
 
           # install
           conda install \
-            "conda-forge::geant4=11.4.*" \
+            "conda-forge::geant4=11.5.*" \
             conda-forge::bxdecay0 \
             "conda-forge::python<3.14" \
             conda-forge::expat \
