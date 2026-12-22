@@ -239,15 +239,15 @@ Q-value of the decay. For Ar-39 (Q = 565 keV), the IB photons are typically soft
 on [^innerbremsstrahlung]. The gamma production cuts are respected (see
 {ref}`manual-physicslist-cuts`).
 
-The inner bremsstrahlung process is disabled by default in _remage_. To activate
-it, please use the command
-<project:../rmg-commands.md#rmgprocessesenableinnerbremsstrahlung> before
+The inner bremsstrahlung process is enabled by default in _remage_. To disable
+it, use `/RMG/Processes/EnableInnerBremsstrahlung false` (see
+<project:../rmg-commands.md#rmgprocessesenableinnerbremsstrahlung>) before
 `/run/initialize`.
 
 :::{warning}
 
 Inner bremsstrahlung is not supported in the biased radioactive decay mode
-(`/process/had/rdm/analogueMC false`).
+(`/process/had/rdm/analogueMC false`): disable it there.
 
 :::
 

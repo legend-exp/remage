@@ -14,6 +14,8 @@ macro = """
 /RMG/Output/ActivateOutputScheme ParticleFilter
 
 /RMG/Processes/EnableGammaAngularCorrelation {angcorr}
+# inner bremsstrahlung photons are also created by the decay process
+/RMG/Processes/EnableInnerBremsstrahlung false
 
 /run/initialize
 

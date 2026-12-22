@@ -38,7 +38,7 @@ def _get_macro(enable_ib, n_events=300, ion="18 39 0", bias=1e6, cut="0.1 mm") -
 /RMG/Processes/InnerBremsstrahlung/BiasingFactor {bias}
 """
         if enable_ib
-        else "/run/initialize"
+        else "/RMG/Processes/EnableInnerBremsstrahlung false\n/run/initialize"
     )
 
     return f"""

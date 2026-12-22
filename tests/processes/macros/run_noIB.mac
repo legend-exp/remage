@@ -1,5 +1,7 @@
 /RMG/Manager/Logging/LogLevel detail
 
+/RMG/Processes/EnableInnerBremsstrahlung false
+
 /RMG/Geometry/RegisterDetector Germanium Ge 001
 
 /run/initialize

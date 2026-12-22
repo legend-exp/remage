@@ -42,15 +42,15 @@ enabled optional physics list components:
 :class: dropdown
 ```
 
-## With inner bremsstrahlung enabled
+## With inner bremsstrahlung disabled
 
-enabled optional physics list components:
+disabled physics list components:
 
 ```geant4
-/RMG/Processes/EnableInnerBremsstrahlung
+/RMG/Processes/EnableInnerBremsstrahlung false
 ```
 
-```{literalinclude} ./_img/processes/processes.innerbrem.output.txt
+```{literalinclude} ./_img/processes/processes.no-innerbrem.output.txt
 :class: dropdown
 ```
 
